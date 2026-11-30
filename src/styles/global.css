@@ -113,7 +113,7 @@ main { position: relative; display: block; }
   position: sticky; top: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   padding: 16px var(--gutter);
-  background: rgba(13, 13, 12, .88); backdrop-filter: blur(10px);
+  background: rgba(13, 13, 12, .96);
   border-bottom: 2px solid var(--bone);
 }
 .brand { white-space: nowrap; display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font: 400 20px/1 var(--stencil); letter-spacing: .06em; text-transform: uppercase; color: var(--bone); }
