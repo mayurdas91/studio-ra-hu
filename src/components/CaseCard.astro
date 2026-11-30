@@ -18,6 +18,6 @@ const num = String(d.order).padStart(2, '0');
   ) : (
     <CaseArt variant={d.order} />
   )}
-  <span class="case-no">{num} · {d.sector}</span>
+  <span class="case-no">{num} / {d.sector}</span>
   <h3 transition:name={`case-title-${entry.id}`}>{d.title}</h3>
 </a>

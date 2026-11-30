@@ -37,13 +37,15 @@ npm run build    # outputs to dist/
 5. Add `results:` only with numbers the client has verified.
 6. Remove `placeholder: true` when the write-up is final. That hides the draft flag.
 
-## Design: "Sunrise"
+## Design: concrete, tape and spray paint
 
-- Colours, fonts and layout live in `src/styles/global.css` (tokens at the top).
-- Fonts (Unbounded and Hanken Grotesk) are self-hosted from npm, so there's no Google Fonts request.
-- The logo is `src/assets/brand/logo-mask.png`, a transparent cut-out used as a CSS mask. It takes the colour of the text around it: set `color` on `.logo` to recolour it.
-- The figures on the rising sun (10+ Years, 120+ Projects) are `stats` in `src/data/site.ts`.
-- Case studies without a cover image get sun-motif artwork automatically (`src/components/CaseArt.astro`).
+- Colours, fonts and layout live in `src/styles/global.css` (tokens at the top). Stencil display type, typewriter labels, torn-paper section edges, photocopier grain.
+- Fonts (Saira Stencil One, Special Elite, Space Grotesk) are self-hosted from npm, so there's no Google Fonts request.
+- Textures are tiled bitmaps in `src/assets/brand/` (`grain.png`, `distress.png`). The hero collage is `src/components/Collage.astro`; case study placeholders are `CaseArt.astro`.
+- Motion (all in `src/layouts/Base.astro`): scroll progress bar, line-by-line headline reveal with a glitch jolt, scroll-lit manifesto words, count-up stats, layered parallax, marquee that leans with scroll speed, cursor spotlight, magnetic buttons. Every effect is switched off under `prefers-reduced-motion`.
+- The logo is `src/assets/brand/logo-mask.png`, a transparent cut-out used as a CSS mask. Set `color` on `.logo` to recolour it.
+- The hero figures (10+ Years, 120+ Projects) are `stats` in `src/data/site.ts`.
+- Placeholder case studies (`placeholder: true`) are hidden from the public site until you finish them.
 
 ## Contact form
 

@@ -1,33 +1,39 @@
 ---
-// One sun-shape mark per practice. Drawn in currentColor so CSS can recolour it.
+// One stencil-cut mark per practice. Drawn in currentColor so CSS can recolour it.
 interface Props { id: string; }
 const { id } = Astro.props;
 ---
 
-<svg class="svc-icon" viewBox="0 0 56 56" aria-hidden="true">
-  {id === 'digital-marketing' && <circle cx="28" cy="28" r="27" fill="currentColor" />}
+<svg class="svc-icon" viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="butt">
+  {id === 'digital-marketing' && (
+    <>
+      <path d="M10 30 A18 18 0 0 1 24 12 M32 11 A18 18 0 0 1 46 28 M45 36 A18 18 0 0 1 28 46 M20 45 A18 18 0 0 1 10 38" />
+      <path d="M28 4v8M28 44v8M4 28h8M44 28h8" stroke-width="4" />
+      <rect x="25" y="25" width="6" height="6" fill="currentColor" stroke="none" />
+    </>
+  )}
   {id === 'brand' && (
     <>
-      <path d="M1 28a27 27 0 0 1 54 0z" fill="currentColor" />
-      <rect x="1" y="34" width="54" height="4" fill="currentColor" />
+      <path d="M8 8h18M32 8h16v18M48 32v16H30M24 48H8V30" />
+      <path d="M17 39 L39 17" stroke-width="7" />
     </>
   )}
   {id === 'video' && (
     <>
-      <circle cx="28" cy="28" r="25" fill="none" stroke="currentColor" stroke-width="4" />
-      <path d="M23 18l14 10-14 10z" fill="currentColor" />
+      <path d="M6 10h18M32 10h18M6 46h12M26 46h24" />
+      <path d="M22 19 L40 28 L22 37Z" fill="currentColor" stroke="none" />
     </>
   )}
   {id === 'software' && (
     <>
-      <rect x="2" y="2" width="52" height="52" rx="26" fill="none" stroke="currentColor" stroke-width="4" />
-      <path d="M20 22l-7 6 7 6M36 22l7 6-7 6" fill="none" stroke="currentColor" stroke-width="4" />
+      <path d="M20 14 L8 28 L20 42M36 14 L48 28 L36 42" />
+      <path d="M32 10 L24 46" stroke-width="3.5" />
     </>
   )}
   {id === 'customer-success' && (
     <>
-      <circle cx="20" cy="28" r="17" fill="currentColor" />
-      <circle cx="36" cy="28" r="17" fill="none" stroke="currentColor" stroke-width="4" />
+      <path d="M6 20h24v16H6zM26 14h24v28" />
+      <rect x="36" y="22" width="8" height="8" fill="currentColor" stroke="none" />
     </>
   )}
 </svg>

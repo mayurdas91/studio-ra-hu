@@ -1,10 +1,17 @@
 ---
 import { url } from '../data/site';
-interface Props { title?: string; }
-const { title = 'Have a problem worth solving?' } = Astro.props;
 ---
 
 <section class="cta">
-  <h2 data-reveal>{title}</h2>
-  <a class="button-sun" href={url('/contact/')} data-reveal style="--i:1">Start a conversation →</a>
+  <div class="wrap">
+    <p class="label" data-reveal>Next</p>
+    <h2 class="split" style="margin-top:22px">
+      <span class="line" style="--n:0"><span>Something's</span></span>
+      <span class="line" style="--n:1"><span>not working.</span></span>
+      <span class="line" style="--n:2"><span><em>Fix it.</em></span></span>
+    </h2>
+    <div class="actions" data-reveal style="--i:2">
+      <a class="button" href={url('/contact/')} data-magnetic>Tell us the problem →</a>
+    </div>
+  </div>
 </section>

@@ -1,10 +1,10 @@
 ---
-title: Building topical authority for a 3D printing business through research-led content.
+title: A 3D printing business that needed its website to explain the craft, then sell it.
 sector: 3D printing and e-commerce content
 client: The Custom Craft
 order: 2
 featured: true
-summary: Researching 3D printing, shaping the layout and content of the website, and publishing blogs that built the business's authority, which grew visits to the site by 46% and customer conversion by 22%.
+summary: We researched 3D printing, shaped the website's layout and content, and wrote the blogs that built the business's authority. Visits rose 46% and conversion improved 22%.
 disciplines: [Content strategy, Topical research, Website structure, Blog writing]
 services: [digital-marketing]
 steps: [Research, Structure, Content, Publish]
@@ -17,30 +17,30 @@ results:
 
 ## The context
 
-The Custom Craft (thecustomcraft.in) is a business built around 3D printing. Its customers were still learning what 3D printing can do, and its website needed to explain the craft as well as sell it.
+The Custom Craft (thecustomcraft.in) is built around 3D printing. Most of its customers were still working out what the technology could do for them, so the website had two jobs: explain the craft and sell it.
 
 ## The challenge
 
-A specialised business wins trust by showing that it knows its subject. The website needed a layout that guided visitors, content that answered their real questions, and a body of writing that told search engines and customers alike that The Custom Craft is a credible voice on 3D printing.
+A specialist earns trust by knowing the subject cold. The site needed a layout that walked visitors somewhere useful, content that answered the questions they were really asking, and enough depth of writing that both search engines and customers would treat The Custom Craft as a credible source on 3D printing.
 
 ## What we did
 
-We began by researching 3D printing itself, so that everything written for the business rested on real understanding of the subject and not on generic copy.
+We started by learning 3D printing properly. Everything written afterwards had to rest on that, not on the generic copy every printing shop recycles.
 
-From that research we worked out the layout of the website and the content for each part of it, so that visitors could find what they needed and move towards an enquiry or an order.
+From the research we worked out the site's layout and what each page needed to say, so a visitor could find what they wanted and move toward an enquiry or an order.
 
-We then researched the topics the business should write about to improve its topical authority. We grouped them into themes that suit the questions customers ask, for example:
+Then we mapped the topics worth writing about, grouped around the questions customers actually ask:
 
 - How 3D printing works and what it can make.
-- Materials and how to choose between them.
+- Materials, and how to choose between them.
 - Designing a part so that it prints well.
-- Finishing and care for printed objects.
+- Finishing and caring for printed objects.
 - Ideas for custom and personalised products.
 
-Finally, we wrote the blogs for those topics. Each one is written for a reader who is curious or ready to buy, links naturally to the related pages of the site, and builds the business's standing on the subject one article at a time.
+Last, we wrote the blogs. Each one is aimed at a reader who is either curious or ready to buy, links to the related pages on the site, and adds a little to the business's standing on the subject.
 
 ## The outcome
 
-The website now has a clearer layout, content shaped around customer questions, and a growing library of blogs that supports its standing on 3D printing.
+The website has a clearer layout, content built around customer questions, and a growing library of blogs behind it.
 
-Footfall on the website increased by 46%, and the share of visitors converting into customers improved by 22%.
+Footfall rose by 46%, and the share of visitors who became customers improved by 22%.

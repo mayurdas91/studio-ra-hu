@@ -1,54 +1,43 @@
 ---
-// Placeholder artwork for a case study that has no cover image yet.
-// Six variations of the sun motif, picked by the case study's position.
+// Placeholder artwork for a case study without a cover image: six torn-paper and
+// stencil collages in the site's palette, picked by the case study's position.
 interface Props { variant: number; }
 const v = ((Astro.props.variant - 1) % 6 + 6) % 6;
-const bg = ['#7A2414', '#1E120C', '#F6ECDD', '#1E120C', '#7A2414', '#F6ECDD'][v];
+const bg = ['#0d0d0c', '#ff5a24', '#ebe5d5', '#23211e', '#ebe5d5', '#0d0d0c'][v];
 ---
 
 <div class="case-art" style={`background:${bg}`}>
-  <svg viewBox="0 0 400 300" aria-hidden="true">
-    {v === 0 && (
-      <>
-        <circle cx="200" cy="330" r="190" fill="#F2A93B" />
-        <rect x="0" y="210" width="400" height="8" fill="#7A2414" />
-        <rect x="0" y="236" width="400" height="12" fill="#7A2414" />
-        <rect x="0" y="266" width="400" height="16" fill="#7A2414" />
-      </>
-    )}
-    {v === 1 && (
-      <>
-        <circle cx="110" cy="150" r="70" fill="#F2A93B" />
-        <circle cx="230" cy="150" r="70" fill="none" stroke="#F2A93B" stroke-width="10" />
-        <circle cx="330" cy="150" r="30" fill="#7A2414" />
-      </>
-    )}
-    {v === 2 && (
-      <>
-        <path d="M60 230a140 140 0 0 1 280 0z" fill="#7A2414" />
-        <rect x="40" y="244" width="320" height="10" fill="#1E120C" />
-      </>
-    )}
-    {v === 3 && (
-      <>
-        <circle cx="200" cy="150" r="110" fill="none" stroke="#F2A93B" stroke-width="10" />
-        <circle cx="200" cy="150" r="60" fill="#7A2414" />
-        <circle cx="310" cy="150" r="14" fill="#F2A93B" />
-      </>
-    )}
-    {v === 4 && (
-      <>
-        <circle cx="140" cy="150" r="100" fill="#F2A93B" />
-        <circle cx="260" cy="150" r="100" fill="#1E120C" opacity=".35" />
-      </>
-    )}
-    {v === 5 && (
-      <>
-        <rect x="0" y="40" width="400" height="14" fill="#F2A93B" />
-        <rect x="0" y="80" width="400" height="20" fill="#F2A93B" />
-        <rect x="0" y="128" width="400" height="26" fill="#F2A93B" />
-        <circle cx="200" cy="230" r="70" fill="#7A2414" />
-      </>
-    )}
+  <svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <g filter="url(#rough)">
+    {v === 0 && (<>
+      <path d="M40 60 L250 40 L270 220 L58 244Z" fill="#ebe5d5" />
+      <path d="M150 110 L370 90 L360 250 L160 262Z" fill="#ff5a24" />
+      <g fill="#0d0d0c"><rect x="70" y="86" width="16" height="120" /><rect x="96" y="86" width="6" height="120" /><rect x="112" y="86" width="22" height="120" /></g>
+    </>)}
+    {v === 1 && (<>
+      <path d="M30 40 L370 30 L380 270 L24 262Z" fill="#0d0d0c" />
+      <path d="M60 90 L200 80 L196 130 L64 140Z M60 170 L300 160 L296 210 L64 222Z" fill="#ff5a24" />
+      <path d="M300 60 L350 56 L346 120 L296 124Z" fill="#ebe5d5" />
+    </>)}
+    {v === 2 && (<>
+      <g fill="none" stroke="#0d0d0c" stroke-width="20"><path d="M110 160 A72 72 0 0 1 150 96" /><path d="M190 90 A72 72 0 0 1 260 150" /><path d="M262 190 A72 72 0 0 1 170 230" /><path d="M126 216 A72 72 0 0 1 112 190" /></g>
+      <path d="M170 140 L220 190 L204 206 L154 156Z M220 140 L204 124 L154 174 L170 190Z" fill="#ff5a24" />
+      <rect x="280" y="30" width="86" height="30" fill="#e3cf5b" transform="rotate(8 320 45)" />
+    </>)}
+    {v === 3 && (<>
+      <path d="M60 220 L120 60 L200 70 L150 230Z" fill="#ff5a24" />
+      <path d="M170 230 L240 54 L320 60 L270 236Z" fill="#ebe5d5" />
+      <g fill="#ff5a24">{[0,1,2,3,4,5].map((i) => <circle cx={300 + (i % 3) * 22} cy={150 + Math.floor(i / 3) * 24} r={4 + i} />)}</g>
+    </>)}
+    {v === 4 && (<>
+      <path d="M30 50 L330 36 L370 150 L340 266 L40 250Z" fill="#0d0d0c" />
+      <g fill="#ebe5d5">{Array.from({ length: 40 }, (_, i) => <circle cx={60 + (i % 8) * 34} cy={74 + Math.floor(i / 8) * 34} r={1.5 + ((i % 8) + Math.floor(i / 8)) * .55} />)}</g>
+      <path d="M250 190 L370 176 L366 236 L252 250Z" fill="#ff5a24" />
+    </>)}
+    {v === 5 && (<>
+      <path d="M0 40 H400 V62 H0Z M0 96 H400 V132 H0Z M0 166 H400 V218 H0Z" fill="#ff5a24" />
+      <path d="M96 40 L248 270 L196 276 L50 52Z" fill="#ebe5d5" />
+    </>)}
+    </g>
   </svg>
 </div>

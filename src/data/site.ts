@@ -2,9 +2,9 @@
 
 export const site = {
   name: 'Studio Ra Hu',
-  tagline: 'Strategy, creative and technology. Built to work together.',
+  tagline: 'Be impossible to scroll past.',
   description:
-    'Studio Ra Hu — digital marketing, brand management, video production, software development and customer success.',
+    'Marketing, brand, video, software and customer success from one studio. Work that is hard to scroll past and easy to choose.',
 
   // Contact form goes through FormSubmit (https://formsubmit.co), because
   // GitHub Pages can't run a server. Replace with your email, submit the form
@@ -23,14 +23,15 @@ export function url(path = '/'): string {
   return `${base}${clean}`;
 }
 
-// The figures on the rising sun on the home page.
+// The two figures stamped on the home page hero.
 export const stats = [
-  { value: '10+', label: 'Years' },
-  { value: '120+', label: 'Projects' },
+  { value: 10, suffix: '+', label: 'Years' },
+  { value: 120, suffix: '+', label: 'Projects' },
 ];
 
 export type Service = {
   id: string;
+  needs: string;
   title: string;
   summary: string;
   deliverables: string[];
@@ -39,9 +40,10 @@ export type Service = {
 export const services: Service[] = [
   {
     id: 'digital-marketing',
+    needs: 'You pay for traffic that leaves, or you earn none at all.',
     title: 'Digital Marketing',
     summary:
-      'Strategy and execution across search, paid, social, email and content, measured and improved over time.',
+      'Search, paid, social, email and content. We pick channels by what the numbers say, then keep reading the numbers after launch.',
     deliverables: [
       'Marketing strategy & consultation',
       'SEO',
@@ -57,9 +59,10 @@ export const services: Service[] = [
   },
   {
     id: 'brand',
+    needs: 'You look like three different companies depending on the channel.',
     title: 'Brand Management',
     summary:
-      'Positioning, identity and guidelines that make a brand clear, consistent and easy to recognise.',
+      'A name, a look and a set of rules people can actually follow. So you read the same on the shop sign, the homepage and the invoice.',
     deliverables: [
       'Brand strategy & positioning',
       'Logo design & visual identity',
@@ -77,9 +80,10 @@ export const services: Service[] = [
   },
   {
     id: 'video',
+    needs: 'You have something worth showing and no good way to show it.',
     title: 'Video Editing & Production',
     summary:
-      'Video from script to final cut, for products, companies and channels.',
+      'Script to final cut. Product demos, explainers, company films, live streams. Short enough to finish, sharp enough to share.',
     deliverables: [
       'Scripting & storyboarding',
       'Post-production',
@@ -95,9 +99,10 @@ export const services: Service[] = [
   },
   {
     id: 'software',
+    needs: 'A spreadsheet is doing a job that deserves software.',
     title: 'Software Development',
     summary:
-      'Web, mobile and custom software, from first prototype to long-term maintenance.',
+      'Web apps, Android apps and custom tools. Prototype first, then the real build, then someone who picks up when it breaks.',
     deliverables: [
       'Custom software development',
       'Web application development',
@@ -115,17 +120,18 @@ export const services: Service[] = [
   },
   {
     id: 'customer-success',
+    needs: 'You win customers, then lose them without noticing.',
     title: 'Customer Success Management',
     summary:
-      'Onboarding, retention and growth programmes that keep customers successful after the sale.',
+      'The sale is the starting gun, not the finish line. Onboarding, renewals, and an early warning for the customers who are drifting.',
     deliverables: [
       'Onboarding & implementation management',
       'Customer health scoring & monitoring',
       'Renewal & retention management',
       'Upsell & cross-sell strategy',
       'Churn analysis & prevention',
-      'Customer journey mapping',
-      'Voice-of-customer programs',
+      'Customer lifecycle mapping',
+      'Customer feedback programs',
       'Playbook development for CS teams',
       'Customer training & enablement',
       'Escalation management',
@@ -135,9 +141,9 @@ export const services: Service[] = [
 ];
 
 export const process = [
-  { title: 'Discover', text: 'Understand the business, audience and actual problem.' },
-  { title: 'Strategise', text: 'Turn the problem into a focused plan and direction.' },
-  { title: 'Create', text: 'Build the brand, content, video or software the plan calls for.' },
-  { title: 'Launch', text: 'Put the work in front of the people it is meant for.' },
-  { title: 'Optimise', text: 'Learn from performance and improve what comes next.' },
+  { title: 'Discover', text: "We ask what is actually wrong. It is rarely the thing in the brief." },
+  { title: 'Strategise', text: 'One plan, short enough to read twice, with a name next to every line.' },
+  { title: 'Create', text: 'Make the thing. Show it early, argue about it, fix it.' },
+  { title: 'Launch', text: 'Ship it where your people already are, not where it is convenient for us.' },
+  { title: 'Optimise', text: 'Read the numbers. Keep what works. Bin what does not.' },
 ];
