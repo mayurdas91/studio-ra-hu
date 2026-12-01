@@ -11,11 +11,11 @@ export const site = {
   // activation link FormSubmit emails you.
   formEmail: 'mayur.das91@gmail.com',
 
-  // PLACEHOLDER: paste your Calendly 30 minute event link here, for example
+  // Your Calendly event link (a 30 minute One-on-One event). Example:
   // 'https://calendly.com/your-name/30min'. It opens inside the "Book a 30 min call" popup.
   // While this is '' the popup shows a simple request form instead, which emails the
   // preferred times to formEmail above.
-  bookingUrl: '',
+  bookingUrl: 'https://calendly.com/mayur-das91/new-meeting',
 
   // Optional: shown on the contact page as a fallback. Leave '' to hide.
   email: '',
