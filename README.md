@@ -60,3 +60,24 @@ One-time setup: in the repo, go to **Settings → Pages → Build and deployment
 ### Custom domain later
 
 In `astro.config.mjs`, set `site` to your domain and `base` to `'/'`, then add the domain under Settings → Pages.
+
+## Booking a 30 minute call (Google Calendar)
+
+The "Book a 30 min call" popup talks to `api/book.js`, a Vercel serverless function. It lists free
+slots from your Google Calendar and creates the event with a Google Meet link and an invite to the
+visitor. No secrets live in the repo: set these in Vercel, Project Settings, Environment Variables:
+
+| Variable | Required | Meaning |
+| --- | --- | --- |
+| `GOOGLE_CLIENT_ID` | yes | OAuth client ID |
+| `GOOGLE_CLIENT_SECRET` | yes | OAuth client secret |
+| `GOOGLE_REFRESH_TOKEN` | yes | Refresh token for the calendar owner |
+| `GOOGLE_CALENDAR_ID` | no | Default `primary` |
+| `BOOKING_TIMEZONE` | no | Default `Asia/Kolkata` |
+| `BOOKING_HOURS` | no | Default `10:00-18:00` (local time of `BOOKING_TIMEZONE`) |
+| `BOOKING_DAYS` | no | Default `1,2,3,4,5` (0 = Sunday) |
+| `BOOKING_NOTICE_HOURS` | no | Minimum notice, default `12` |
+| `BOOKING_WINDOW_DAYS` | no | How far ahead people can book, default `30` |
+
+If the function is missing or unconfigured (GitHub Pages, Netlify, local dev), the popup falls back to a
+request form that emails the preferred time.

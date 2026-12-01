@@ -17,6 +17,12 @@ export const site = {
   // the preferred times to formEmail above.
   bookingUrl: '',
 
+  // Live booking against Google Calendar: the serverless function in /api/book.js (Vercel).
+  // The popup shows free slots from your calendar and creates the event with a Meet link.
+  // Needs the GOOGLE_* environment variables on Vercel (see README). If the API is missing
+  // or unconfigured (GitHub Pages, Netlify, local dev), the popup falls back to the request form.
+  bookingApi: '/api/book',
+
   // Optional: shown on the contact page as a fallback. Leave '' to hide.
   email: '',
   linkedin: '',

@@ -17,32 +17,132 @@ const live = Boolean(site.bookingUrl);
     {live ? (
       <div class="book-frame"><p class="book-loading">Loading calendar…</p></div>
     ) : (
-      <form action={`https://formsubmit.co/${site.formEmail}`} method="POST">
-        <input type="hidden" name="_subject" value="New 30 min call request" />
-        <input type="hidden" name="_next" value={next} />
-        <input type="hidden" name="_template" value="table" />
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-        <label for="bk-name">Full name</label>
-        <input id="bk-name" name="name" required autocomplete="name" placeholder="Your name" />
-        <label for="bk-email">Email address</label>
-        <input id="bk-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
-        <div class="bk-row">
-          <div><label for="bk-date">Preferred date</label><input id="bk-date" name="preferred_date" type="date" required /></div>
-          <div>
-            <label for="bk-time">Preferred time</label>
-            <select id="bk-time" name="preferred_time" required>
-              <option value="">Choose…</option>
-              <option>Morning (9 am to 12 pm)</option>
-              <option>Afternoon (12 pm to 4 pm)</option>
-              <option>Evening (4 pm to 7 pm)</option>
-            </select>
+      <>
+        <div class="bk-live" data-api={site.bookingApi}>
+          <form id="bk-form" novalidate>
+            <label for="bk-day">Choose a day</label>
+            <input id="bk-day" type="date" required />
+            <p class="bk-status" role="status" aria-live="polite"></p>
+            <div class="bk-slots" role="group" aria-label="Available times"></div>
+            <div class="bk-details" hidden>
+              <p class="bk-picked"></p>
+              <label for="bk-n">Full name</label>
+              <input id="bk-n" required autocomplete="name" placeholder="Your name" maxlength="100" />
+              <label for="bk-e">Email address</label>
+              <input id="bk-e" type="email" required autocomplete="email" placeholder="you@company.com" maxlength="200" />
+              <label for="bk-m">What would you like to talk about? <span class="opt">(optional)</span></label>
+              <textarea id="bk-m" rows="3" maxlength="1000" placeholder="A line or two is plenty."></textarea>
+              <input id="bk-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+              <button type="submit">Confirm booking →</button>
+            </div>
+          </form>
+          <div class="bk-done" hidden>
+            <h3>You’re booked.</h3>
+            <p class="bk-when"></p>
+            <p>A calendar invite with the video link is on its way to your inbox.</p>
           </div>
         </div>
-        <label for="bk-note">What would you like to talk about? <span class="opt">(optional)</span></label>
-        <textarea id="bk-note" name="message" rows="3" placeholder="A line or two is plenty."></textarea>
-        <button type="submit">Request this call →</button>
-        <p class="book-note">We confirm the exact time by email, within one working day.</p>
-      </form>
+        <form class="bk-fallback" action={`https://formsubmit.co/${site.formEmail}`} method="POST" hidden>
+          <input type="hidden" name="_subject" value="New 30 min call request" />
+          <input type="hidden" name="_next" value={next} />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+          <p class="bk-status">Online booking is unavailable right now. Send us your preferred time and we will confirm by email within one working day.</p>
+          <label for="bk-name">Full name</label>
+          <input id="bk-name" name="name" required autocomplete="name" placeholder="Your name" />
+          <label for="bk-email">Email address</label>
+          <input id="bk-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+          <div class="bk-row">
+            <div><label for="bk-date">Preferred date</label><input id="bk-date" name="preferred_date" type="date" required /></div>
+            <div>
+              <label for="bk-time">Preferred time</label>
+              <select id="bk-time" name="preferred_time" required>
+                <option value="">Choose…</option>
+                <option>Morning (9 am to 12 pm)</option>
+                <option>Afternoon (12 pm to 4 pm)</option>
+                <option>Evening (4 pm to 7 pm)</option>
+              </select>
+            </div>
+          </div>
+          <label for="bk-note">What would you like to talk about? <span class="opt">(optional)</span></label>
+          <textarea id="bk-note" name="message" rows="3" placeholder="A line or two is plenty."></textarea>
+          <button type="submit">Request this call →</button>
+        </form>
+      </>
     )}
   </div>
 </dialog>
+
+<script>
+  // Booking picker. Delegated listeners on document, so they work after page transitions.
+  const q = <T extends Element>(sel: string) => document.querySelector<T>(sel);
+  let picked = '';
+  const api = () => q<HTMLElement>('.bk-live')?.dataset.api || '';
+
+  function fail() {
+    q('.bk-live')?.setAttribute('hidden', '');
+    q<HTMLElement>('.bk-fallback')?.removeAttribute('hidden');
+  }
+  const status = (t: string) => { const el = q('.bk-live .bk-status'); if (el) el.textContent = t; };
+  const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(iso).toLocaleString(undefined, o);
+
+  document.addEventListener('change', async (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.id !== 'bk-day' || !t.value) return;
+    const slots = q<HTMLElement>('.bk-slots')!;
+    slots.replaceChildren(); picked = '';
+    q<HTMLElement>('.bk-details')!.hidden = true;
+    status('Checking availability…');
+    try {
+      const r = await fetch(`${api()}?date=${encodeURIComponent(t.value)}`);
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 400) { status(j.error || 'Please choose another day.'); return; }
+      if (!r.ok) { fail(); return; }
+      if (!j.slots.length) { status('Nothing free that day. Please try another.'); return; }
+      status('Pick a time (shown in your local time):');
+      for (const s of j.slots) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'bk-slot'; b.dataset.start = s;
+        b.textContent = fmt(s, { hour: 'numeric', minute: '2-digit' });
+        slots.append(b);
+      }
+    } catch { fail(); }
+  });
+
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('.bk-slot');
+    if (!b) return;
+    document.querySelectorAll('.bk-slot').forEach((x) => x.classList.toggle('on', x === b));
+    picked = b.dataset.start!;
+    q('.bk-picked')!.textContent = fmt(picked, { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }) + ' · 30 minutes';
+    const d = q<HTMLElement>('.bk-details')!; d.hidden = false;
+    q<HTMLInputElement>('#bk-n')?.focus();
+  });
+
+  document.addEventListener('submit', async (e) => {
+    if ((e.target as HTMLElement).id !== 'bk-form') return;
+    e.preventDefault(); e.stopImmediatePropagation(); // keep the page router out of it
+    const name = q<HTMLInputElement>('#bk-n')!, email = q<HTMLInputElement>('#bk-e')!;
+    if (!picked || !name.value.trim() || !email.checkValidity() || !email.value) { (!name.value.trim() ? name : email).focus(); status('Please add your name and a valid email.'); return; }
+    const btn = q<HTMLButtonElement>('#bk-form button[type=submit]')!; btn.disabled = true; status('Booking…');
+    try {
+      const r = await fetch(api(), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: name.value, email: email.value, note: q<HTMLTextAreaElement>('#bk-m')!.value, start: picked, website: q<HTMLInputElement>('#bk-web')!.value }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 409) { status(j.error); btn.disabled = false; q<HTMLInputElement>('#bk-day')!.dispatchEvent(new Event('change', { bubbles: true })); return; }
+      if (!r.ok) { if (r.status === 400) { status(j.error); btn.disabled = false; } else fail(); return; }
+      q<HTMLElement>('#bk-form')!.hidden = true;
+      q('.bk-when')!.textContent = fmt(picked, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+      q<HTMLElement>('.bk-done')!.hidden = false;
+    } catch { fail(); }
+  }, true);
+
+  // Day picker limits: tomorrow to 30 days out. Re-applied each time the popup opens.
+  const setLimits = () => {
+    const d = q<HTMLInputElement>('#bk-day'); if (!d) return;
+    const iso = (n: number) => new Date(Date.now() + n * 864e5 - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    d.min = iso(0); d.max = iso(30);
+    const f = q<HTMLInputElement>('#bk-date'); if (f) f.min = iso(1);
+  };
+  document.addEventListener('astro:page-load', setLimits);
+  setLimits();
+</script>
