@@ -24,5 +24,5 @@ const isCurrent = (href: string) => {
       <a href={url(l.href)} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
     ))}
   </nav>
-  <a class="nav-cta" href={url('/contact/')}>Book a consultation</a>
+  <a class="nav-cta" href={url('/contact/')} data-book>Book a 30 min call</a>
 </header>
