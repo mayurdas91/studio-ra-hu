@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import { services, url } from '../../data/site';
 
 export async function getStaticPaths() {
-  const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  const work = (await getCollection('work')).filter((w) => !w.data.placeholder).sort((a, b) => a.data.order - b.data.order);
   return work.map((entry, i) => ({
     params: { slug: entry.id },
     props: {
@@ -28,8 +28,8 @@ const serviceNames = d.services
 <Base title={d.sector} description={d.summary}>
   <article>
     <header class="cs-hero">
-      <a class="cs-back" href={url('/work/')}>← ALL WORK</a>
-      <p class="eyebrow" style="margin-top:40px">CASE {String(d.order).padStart(2, '0')} · {d.sector}</p>
+      <a class="cs-back" href={url('/work/')}>← All work</a>
+      <p class="eyebrow" style="margin-top:40px">Case {String(d.order).padStart(2, '0')} / {d.sector}</p>
       <h1 transition:name={`case-title-${entry.id}`}>{d.title}</h1>
       {d.placeholder && <div class="draft-flag">DRAFT · replace the bracketed text in src/content/work/{entry.id}.md</div>}
     </header>
@@ -60,7 +60,7 @@ const serviceNames = d.services
 
     <div class="cs-body">
       <aside data-reveal>
-        <p class="eyebrow">PROCESS</p>
+        <p class="eyebrow">Process</p>
         <ol>{d.steps.map((s) => <li>{s}</li>)}</ol>
         {sections.length > 0 && (
           <>
@@ -76,11 +76,11 @@ const serviceNames = d.services
 
     <nav class="cs-next" aria-label="More case studies">
       <a href={url(`/work/${prev.id}/`)}>
-        <span class="mono">← PREVIOUS · {prev.data.sector}</span>
+        <span class="label-mono">← Previous / {prev.data.sector}</span>
         <strong>{prev.data.title}</strong>
       </a>
       <a href={url(`/work/${next.id}/`)}>
-        <span class="mono">NEXT · {next.data.sector} →</span>
+        <span class="label-mono">Next / {next.data.sector} →</span>
         <strong>{next.data.title}</strong>
       </a>
     </nav>

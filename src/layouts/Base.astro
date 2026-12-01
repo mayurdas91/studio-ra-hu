@@ -2,19 +2,36 @@
 import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { site, url } from '../data/site';
-import '@fontsource-variable/unbounded';
-import '@fontsource-variable/hanken-grotesk';
+import { services, site, url } from '../data/site';
+import '@fontsource-variable/manrope';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Full <title>, for pages that need the primary keywords up front. */
+  fullTitle?: string;
+  /** Extra JSON-LD nodes for this page (e.g. FAQPage). */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description = site.description } = Astro.props;
-const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — Strategy, Creative & Technology`;
+const { title, description = site.description, schema = [] } = Astro.props;
+const fullTitle =
+  Astro.props.fullTitle ?? (title ? `${title} | ${site.name}` : `${site.name} | Digital Marketing & Brand Agency`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const origin = Astro.site?.origin ?? '';
+const graph = [
+  {
+    '@type': 'ProfessionalService',
+    '@id': `${origin}/#studio`,
+    name: site.name,
+    url: `${origin}/`,
+    description: site.description,
+    serviceType: services.map((s) => s.title),
+  },
+  { '@type': 'WebSite', '@id': `${origin}/#website`, url: `${origin}/`, name: site.name, publisher: { '@id': `${origin}/#studio` } },
+  ...schema,
+];
 ---
 
 <!doctype html>
@@ -27,16 +44,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href={url('/favicon.png')} />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
-    <meta name="theme-color" content="#F2A93B" />
+    <meta name="theme-color" content="#0e1a2b" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <ClientRouter />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
     <Nav />
     <main id="main">
       <slot />
@@ -44,28 +68,129 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Footer />
 
     <script>
-      // Scroll reveal. Re-runs after every page change (view transitions).
-      let observer: IntersectionObserver | undefined;
+      const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let io: IntersectionObserver | undefined;
+      const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 
-      function setupReveal() {
-        observer?.disconnect();
-        observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-in');
-                observer?.unobserve(entry.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
-        );
-        document.querySelectorAll('[data-reveal]:not(.is-in)').forEach((el) => observer?.observe(el));
+      function countUp(el: HTMLElement) {
+        const end = Number(el.dataset.count || 0);
+        if (reduce()) { el.textContent = end.toLocaleString('en-IN'); return; }
+        const t0 = performance.now(), dur = 1600;
+        const tick = (t: number) => {
+          const p = Math.min(1, (t - t0) / dur);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 4))).toLocaleString('en-IN');
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
       }
 
-      // The router replaces <html> attributes on navigation, so put the class back.
+      function setup() {
+        io?.disconnect();
+        io = new IntersectionObserver((entries) => {
+          for (const en of entries) {
+            if (!en.isIntersecting) continue;
+            const el = en.target as HTMLElement;
+            el.classList.add('is-in');
+            if (el.dataset.count) countUp(el);
+            io?.unobserve(el);
+          }
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+        document.querySelectorAll('[data-reveal]:not(.is-in), .split:not(.is-in), [data-count]').forEach((el) => io?.observe(el));
+
+        startTypewriter();
+
+        // Cursor spotlight on cards
+        document.querySelectorAll<HTMLElement>('.svc').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+          });
+        });
+
+        if (matchMedia('(pointer: fine)').matches && !reduce()) {
+          // Magnetic buttons
+          document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((b) => {
+            b.addEventListener('pointermove', (e) => {
+              const r = b.getBoundingClientRect();
+              b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+            });
+            b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+          });
+          // Hero collage layers follow the pointer, each at its own depth
+          const art = document.querySelector<HTMLElement>('[data-collage]');
+          const hero = art?.closest<HTMLElement>('.hero');
+          if (art && hero) {
+            hero.addEventListener('pointermove', (e) => {
+              const r = hero.getBoundingClientRect();
+              art.style.setProperty('--mx', String((e.clientX - r.left) / r.width - 0.5));
+              art.style.setProperty('--mx-y', String((e.clientY - r.top) / r.height - 0.5));
+            });
+          }
+        }
+      }
+
+      // Typewriter: type a phrase, hold, backspace, move to the next. The box is sized by
+      // a hidden copy of the longest phrase (see index.astro), so nothing around it shifts.
+      let twTimer: number | undefined;
+      function startTypewriter() {
+        clearTimeout(twTimer);
+        const el = document.querySelector<HTMLElement>('[data-typewriter]');
+        if (!el || reduce()) return; // reduced motion: the first phrase stays as static text
+        const phrases: string[] = JSON.parse(el.dataset.phrases || '[]');
+        if (phrases.length < 2) return;
+        let i = 0, n = phrases[0].length, deleting = true;
+        const step = () => {
+          const word = phrases[i];
+          el.textContent = word.slice(0, n);
+          let wait: number;
+          if (!deleting && n === word.length) { deleting = true; wait = 1700; }          // hold the finished phrase
+          else if (deleting && n === 0) { deleting = false; i = (i + 1) % phrases.length; wait = 350; }
+          else { n += deleting ? -1 : 1; wait = deleting ? 38 : 70; }
+          twTimer = window.setTimeout(step, wait);
+        };
+        twTimer = window.setTimeout(step, 1900);
+      }
+      document.addEventListener('astro:before-swap', () => clearTimeout(twTimer));
+
+      // Scroll-linked motion, one rAF per frame.
+      let ticking = false, lastY = scrollY, vel = 0, decaying = false;
+      function frame() {
+        const h = document.documentElement;
+        h.style.setProperty('--p', String(h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)));
+        if (reduce()) return;
+        const vh = innerHeight;
+        document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > vh + 200) return;
+          el.style.setProperty('--p', String(clamp((vh - r.top) / (vh + r.height))));
+        });
+        document.querySelectorAll<HTMLElement>('.scrub').forEach((el) => {
+          const words = el.querySelectorAll<HTMLElement>('.w');
+          const r = el.getBoundingClientRect();
+          const p = clamp((vh * 0.82 - r.top) / (r.height + vh * 0.2));
+          const lit = Math.round(p * words.length);
+          words.forEach((w, i) => w.classList.toggle('on', i < lit));
+        });
+      }
+      function onScroll() {
+        vel = vel * 0.6 + (scrollY - lastY) * 0.4; lastY = scrollY;
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(() => { frame(); ticking = false; });
+        }
+        if (!decaying && !reduce()) { decaying = true; requestAnimationFrame(decay); }
+      }
+      // Scroll speed leans the marquee, then settles back.
+      function decay() {
+        vel *= 0.9;
+        document.documentElement.style.setProperty('--v', String(clamp(vel / 40, -1, 1).toFixed(3)));
+        if (Math.abs(vel) > 0.05) requestAnimationFrame(decay);
+        else { decaying = false; document.documentElement.style.setProperty('--v', '0'); }
+      }
+      addEventListener('scroll', onScroll, { passive: true });
       document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('js'));
-      document.addEventListener('astro:page-load', setupReveal);
+      document.addEventListener('astro:page-load', () => { setup(); lastY = scrollY; frame(); });
     </script>
   </body>
 </html>

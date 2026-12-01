@@ -1,38 +1,43 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import SectionHead from '../components/SectionHead.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
 import { services, process, url } from '../data/site';
 
-const work = await getCollection('work');
+const work = (await getCollection('work')).filter((w) => !w.data.placeholder);
 const relatedTo = (id: string) =>
   work.filter((w) => w.data.services.includes(id)).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Base title="Services" description="Digital marketing, brand management, video editing and production, software development and customer success management from Studio Ra Hu.">
-  <section class="page-hero">
-    <p class="eyebrow" data-reveal>SERVICES</p>
-    <h1 data-reveal style="--i:1">From brand and marketing to software and customer success.</h1>
-    <p class="lede" data-reveal style="--i:2">Take a single service or combine several. Either way, every piece of work is tied back to what the business needs.</p>
-    <nav class="service-jump" aria-label="Service groups" data-reveal style="--i:3">
+<Base
+  fullTitle="Marketing, Branding, Video & Software Services | Studio Ra Hu"
+  description="Digital marketing and SEO, brand management, video production, software development and customer success management. Use one practice or combine them under a single plan."
+>
+  <section class="page-hero on-navy">
+    <span class="drift" data-parallax aria-hidden="true" style="top:26%">Services</span>
+    <p class="eyebrow" data-reveal>Services</p>
+    <h1 class="split">
+      <span class="line" style="--n:0"><span>Marketing, branding</span></span>
+      <span class="line" style="--n:1"><span>and technology, <em>together.</em></span></span>
+    </h1>
+    <p class="lede" data-reveal style="--i:2">Most businesses come to us with one problem and find it has neighbours: a new logo with no website behind it, or a launch video with nowhere to send people. Choose a single practice, or let us plan them as one.</p>
+    <nav class="service-jump" aria-label="Service practices" data-reveal style="--i:3">
       {services.map((s, i) => <a href={`#${s.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{s.title}</a>)}
     </nav>
   </section>
 
   <section class="section">
-    <div class="service-rows">
+    <div class="wrap">
       {services.map((s, i) => {
         const related = relatedTo(s.id);
         return (
           <div class="service-row" id={s.id} data-reveal>
-            <div>
+            <div class="head">
               <ServiceIcon id={s.id} />
-              <span class="num">{String(i + 1).padStart(2, '0')}</span>
-            </div>
-            <div>
+              <span class="num">{String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}</span>
               <h2>{s.title}</h2>
               <p>{s.summary}</p>
+              <p class="needs"><b>This may be right for you if</b>{s.needs}</p>
               {related.length > 0 && (
                 <p class="related">
                   See it in practice:{' '}
@@ -42,29 +47,34 @@ const relatedTo = (id: string) =>
                 </p>
               )}
             </div>
-            <ul class="service-list">{s.deliverables.map((d) => <li>{d}</li>)}</ul>
+            <ul class="service-list" aria-label={`${s.title} services`}>{s.deliverables.map((d) => <li>{d}</li>)}</ul>
           </div>
         );
       })}
     </div>
   </section>
 
-  <section class="section process">
-    <SectionHead number="—" title="How we work" />
-    <div class="steps">
-      {process.map((p, i) => (
-        <div data-reveal style={`--i:${i}`}>
-          <span>{String(i + 1).padStart(2, '0')}</span>
-          <h3>{p.title}</h3>
-          <p>{p.text}</p>
+  <section class="section on-sand">
+    <div class="wrap">
+      <div class="section-title" data-reveal>
+        <div>
+          <p class="eyebrow">How we work</p>
+          <h2>Five steps, shared with you at every stage.</h2>
         </div>
-      ))}
+      </div>
+      <div class="steps">
+        {process.map((p, i) => (
+          <div data-reveal style={`--i:${i}`}><span>{String(i + 1).padStart(2, '0')}</span><h3>{p.title}</h3><p>{p.text}</p></div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="statement">
-    <p class="eyebrow" data-reveal>NOT SURE WHAT YOU NEED?</p>
-    <h2 data-reveal>Start with the problem. We'll work out the right mix together.</h2>
-    <p data-reveal><a class="button-sun" href={url('/contact/')}>Start a conversation →</a></p>
+  <section class="section on-navy">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Not sure where to start?</p>
+      <h2 data-reveal style="margin:18px 0 24px;max-width:20ch">Tell us about your business and we will suggest a first step.</h2>
+      <div class="actions" data-reveal><a class="button" href={url('/contact/')} data-magnetic>Book a consultation →</a></div>
+    </div>
   </section>
 </Base>

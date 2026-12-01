@@ -1,10 +1,10 @@
 ---
-title: Giving a new retail business a name, a look and the numbers to run it.
+title: Naming, identity and an inventory dashboard for a new retail brand.
 sector: Retail branding and business intelligence
 client: Kaeppra
 order: 1
 featured: true
-summary: Building the Kaeppra brand from its name and logo to shop signage, then giving the business an Excel inventory system and dashboard that shows where capital is stuck.
+summary: We named Kaeppra, built its identity from logo to shop signboard, then gave the owners an Excel inventory system and a dashboard that flags where their capital is stuck.
 disciplines: [Naming, Visual identity, Inventory systems, Business intelligence]
 services: [brand]
 steps: [Name, Identity, Systems, Community]
@@ -19,32 +19,32 @@ results:
 
 ## The context
 
-Kaeppra is a retail business serving customers in Delhi and the NCR. It was starting out without a brand of its own, and it ran its stock and sales without a clear, shared view of the numbers.
+Kaeppra is a retail business in Delhi and the NCR. When it came to us it had no brand to speak of, and no clear picture of its own stock.
 
 ## The challenge
 
-The business needed to be recognised and remembered, and it needed to know what was happening inside the shop. Without a name and look that stood out, it blended in with other retailers. Without inventory tracking, the owners could not easily see which products were selling, which were sitting idle, and where their capital was tied up.
+Outside, the shop looked like every other on the street. Inside, the owners could not say with confidence which products were selling and which were tying up their capital. The business needed to be remembered by customers and to understand its own numbers.
 
 ## What we did
 
-We started with the brand. We chose the name Kaeppra so that it sounds regal and is easy to recall, then designed the logo and set the brand colours around it. We carried that identity into visiting cards, shop banners and signboards, so a customer sees the same brand on the street, in the shop and in their hand.
+The name came first. Kaeppra sounds regal, is easy to say and is easy to remember, which is most of what a shop name has to do. We drew the logo and chose the colours around it, then pushed the same identity onto visiting cards, banners and signboards. A customer meets the same mark on the street, in the shop and in their hand.
 
-Then we turned to operations. We set up an inventory system in Excel and built a dashboard on top of it that reports on stock and gives the owners a business-intelligence view of the shop. The dashboard flags the products on which the business is losing capital, so slow movers are spotted early instead of discovered late.
+Then we turned to operations. We built an inventory system in Excel and put a dashboard on top of it. The dashboard flags the products that are losing the business capital, so slow-moving stock is spotted early rather than discovered late.
 
-We also helped Kaeppra become part of a new community of Delhi and NCR retailers. Being connected to other retailers brought referrals, shared know-how and new business opportunities.
+We also got Kaeppra into a community of Delhi and NCR retailers. That brought referrals, shared know-how and new business.
 
-Keeping track of inventory brought practical advantages to the shop:
+Once the stock was visible, the shop got easier to run:
 
-- A clear view of what is in stock and what is running low, so reordering is planned rather than rushed.
-- Less capital sitting in slow-moving products.
-- Fewer missed sales caused by stockouts.
-- Faster, simpler stock counts and sales reconciliation.
-- Decisions based on the shop's own numbers instead of memory and guesswork.
+- Reordering became a plan instead of a panic.
+- Less cash sat in products nobody was buying.
+- Fewer sales were lost to empty shelves.
+- Stock counts and sales reconciliation got faster.
+- Decisions came from the shop's own numbers, not from memory.
 
-The same systems cut the time spent on routine operations: counting and checking stock, deciding what to reorder, reconciling sales and preparing reports. Across these tasks the time saved averaged about 6 hours.
+Across counting, reordering, reconciling and reporting, the time saved averaged about six hours.
 
 ## The outcome
 
-Kaeppra now has a regal, memorable name and a consistent visual identity across its cards, banners and signboards. It runs on an inventory system that shows the owners where their money is working and where it is stuck.
+Kaeppra now has a name people remember and a look that holds together across cards, banners and signboards. It also has an inventory system that shows the owners where their money is working and where it is stuck.
 
-The work helped Kaeppra gain 11 more stable leads and increased its monthly earnings by an average of ₹2 lakh. It also saved an average of about 6 hours across operations, which the team could put back into running and growing the business.
+The work brought 11 more stable leads and added an average of ₹2 lakh to monthly earnings. The team recovered about six hours across operations, which it now spends on running and growing the shop.

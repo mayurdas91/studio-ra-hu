@@ -4,16 +4,21 @@ import ContactForm from '../components/ContactForm.astro';
 import { site } from '../data/site';
 ---
 
-<Base title="Contact" description="Tell Studio Ra Hu what you're building, where you're stuck, or what needs to change.">
-  <section class="contact" style="min-height:calc(100vh - 78px - 80px);align-items:center">
+<Base fullTitle="Contact Studio Ra Hu | Book a Consultation" description="Tell Studio Ra Hu about your business and what you would like to change. We will reply with questions and a suggested first step.">
+  <section class="contact">
     <div data-reveal>
-      <p class="eyebrow">LET'S TALK</p>
-      <h1>Have a problem worth solving?</h1>
-      <p>Tell us what you're building, where you're stuck, or what needs to change.</p>
+      <p class="eyebrow">Contact</p>
+      <h1>Let’s talk about <em>your goals.</em></h1>
+      <p class="lede">Share a few lines about your business and what is not working as well as it should. We will reply with a few questions and a suggested first step.</p>
+      <ul class="contact-points">
+        <li>No brief or budget needed for a first conversation.</li>
+        <li>You will hear from us with questions, not a standard proposal.</li>
+        <li>You choose whether to go further.</li>
+      </ul>
       {(site.email || site.linkedin) && (
         <div class="contact-alt">
-          {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
-          {site.linkedin && <a href={site.linkedin} rel="noopener">LinkedIn →</a>}
+          {site.email && <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>}
+          {site.linkedin && <a class="text-link" href={site.linkedin} rel="noopener">LinkedIn →</a>}
         </div>
       )}
     </div>

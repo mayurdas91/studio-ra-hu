@@ -2,13 +2,13 @@
 
 export const site = {
   name: 'Studio Ra Hu',
-  tagline: 'Strategy, creative and technology. Built to work together.',
+  tagline: 'Digital marketing, branding, video and software, planned together.',
   description:
-    'Studio Ra Hu — digital marketing, brand management, video production, software development and customer success.',
+    'Studio Ra Hu is a full-service digital marketing and branding studio. Strategy, creative, video, software and customer success from one team, built around measurable growth.',
 
   // Contact form goes through FormSubmit (https://formsubmit.co), because
-  // GitHub Pages can't run a server. Replace with your email, submit the form
-  // once, and click the activation link FormSubmit emails you.
+  // static hosts can't run a server. Submit the form once and click the
+  // activation link FormSubmit emails you.
   formEmail: 'mayur.das91@gmail.com',
 
   // Optional: shown on the contact page as a fallback. Leave '' to hide.
@@ -23,14 +23,32 @@ export function url(path = '/'): string {
   return `${base}${clean}`;
 }
 
-// The figures on the rising sun on the home page.
-export const stats = [
-  { value: '10+', label: 'Years' },
-  { value: '120+', label: 'Projects' },
+// The hero headline: a fixed first line, then each of these typed out in turn.
+export const heroLead = 'You’re one click away from';
+export const heroPhrases = [
+  'boosting visibility',
+  'strengthening identity',
+  'multiplying growth',
+  'increasing sales',
+  'driving engagements',
+  'winning customers',
+  'building trust',
+  'inspiring loyalty',
 ];
+
+// Figures shown under the hero.
+export const stats = [
+  { value: 10, suffix: '+', label: 'Years of experience' },
+  { value: 120, suffix: '+', label: 'Projects delivered' },
+  { value: 5, suffix: '', label: 'Integrated service practices' },
+];
+
+// Clients named in the case studies. Add a name here only with the client's permission.
+export const clients = ['Kaeppra', 'The Custom Craft', 'Mathura Das Mathur Hospital'];
 
 export type Service = {
   id: string;
+  needs: string;
   title: string;
   summary: string;
   deliverables: string[];
@@ -39,9 +57,10 @@ export type Service = {
 export const services: Service[] = [
   {
     id: 'digital-marketing',
+    needs: 'Your campaigns bring clicks but few enquiries, or you are not sure which channel is actually paying for itself.',
     title: 'Digital Marketing',
     summary:
-      'Strategy and execution across search, paid, social, email and content, measured and improved over time.',
+      'A measured mix of search, paid media, social, email and content, chosen for your audience and reviewed against your goals every month.',
     deliverables: [
       'Marketing strategy & consultation',
       'SEO',
@@ -57,9 +76,10 @@ export const services: Service[] = [
   },
   {
     id: 'brand',
+    needs: 'Your business looks and sounds different on every channel, or customers struggle to tell you apart from competitors.',
     title: 'Brand Management',
     summary:
-      'Positioning, identity and guidelines that make a brand clear, consistent and easy to recognise.',
+      'Positioning, identity and guidelines that make your brand clear, consistent and easy to recognise, from the logo to the invoice.',
     deliverables: [
       'Brand strategy & positioning',
       'Logo design & visual identity',
@@ -77,9 +97,10 @@ export const services: Service[] = [
   },
   {
     id: 'video',
+    needs: 'You have a story worth telling and need it explained in a way people will actually watch.',
     title: 'Video Editing & Production',
     summary:
-      'Video from script to final cut, for products, companies and channels.',
+      'Video from script to final cut: product demonstrations, explainers and company films, produced to support a clear business goal.',
     deliverables: [
       'Scripting & storyboarding',
       'Post-production',
@@ -95,9 +116,10 @@ export const services: Service[] = [
   },
   {
     id: 'software',
+    needs: 'Your team is working around spreadsheets and manual steps that software could take care of.',
     title: 'Software Development',
     summary:
-      'Web, mobile and custom software, from first prototype to long-term maintenance.',
+      'Web applications, Android apps and custom tools, delivered from first prototype to long-term support by people who stay accountable after launch.',
     deliverables: [
       'Custom software development',
       'Web application development',
@@ -115,17 +137,18 @@ export const services: Service[] = [
   },
   {
     id: 'customer-success',
+    needs: 'You are winning new customers but struggling to keep them, or you rarely hear from them after the sale.',
     title: 'Customer Success Management',
     summary:
-      'Onboarding, retention and growth programmes that keep customers successful after the sale.',
+      'Onboarding, renewal and retention programmes that keep customers supported after the sale and show you early when one is at risk.',
     deliverables: [
       'Onboarding & implementation management',
       'Customer health scoring & monitoring',
       'Renewal & retention management',
       'Upsell & cross-sell strategy',
       'Churn analysis & prevention',
-      'Customer journey mapping',
-      'Voice-of-customer programs',
+      'Customer lifecycle mapping',
+      'Customer feedback programs',
       'Playbook development for CS teams',
       'Customer training & enablement',
       'Escalation management',
@@ -135,9 +158,40 @@ export const services: Service[] = [
 ];
 
 export const process = [
-  { title: 'Discover', text: 'Understand the business, audience and actual problem.' },
-  { title: 'Strategise', text: 'Turn the problem into a focused plan and direction.' },
-  { title: 'Create', text: 'Build the brand, content, video or software the plan calls for.' },
-  { title: 'Launch', text: 'Put the work in front of the people it is meant for.' },
-  { title: 'Optimise', text: 'Learn from performance and improve what comes next.' },
+  { title: 'Discover', text: 'We listen first: your business, your customers and the problem as you experience it.' },
+  { title: 'Plan', text: 'We turn what we learn into a focused plan with clear priorities, owners and measures of success.' },
+  { title: 'Create', text: 'We produce the brand, content, video or software the plan calls for, and share progress as we go.' },
+  { title: 'Launch', text: 'We put the work in front of the right audience, through the channels they already use.' },
+  { title: 'Improve', text: 'We review the results with you, keep what works and refine what does not.' },
+];
+
+// Short reasons to choose the studio. Kept factual: no claims we cannot back up.
+export const pillars = [
+  { title: 'Strategy before tactics', text: 'Every campaign, design and build starts from a plan tied to a business goal, so effort goes where it matters.' },
+  { title: 'One team, joined-up work', text: 'Marketing, brand, video and software are planned together, so nothing is lost in a handover between suppliers.' },
+  { title: 'Measured and reviewed', text: 'We agree what success looks like at the start, report against it, and adjust based on evidence.' },
+  { title: 'Clear, honest communication', text: 'Plain language, regular updates and straight answers, including when something is not working.' },
+];
+
+export const faqs = [
+  {
+    q: 'What happens in the first conversation?',
+    a: 'We ask about your business, your customers and what is not working today. You do not need a brief or a budget figure. By the end we can usually suggest a sensible first step, and you decide whether to take it.',
+  },
+  {
+    q: 'Do we need to use all five services?',
+    a: 'No. Many clients start with one practice, such as branding or SEO, and add others as needs grow. Where it helps, we plan the services together so the work reinforces itself.',
+  },
+  {
+    q: 'How do you measure results?',
+    a: 'We agree the measures at the start: enquiries, sales, traffic, time saved or customer retention, depending on the goal. We report against them regularly and only publish results that clients have confirmed.',
+  },
+  {
+    q: 'How long before we see results?',
+    a: 'It depends on the work. Paid campaigns and video can show a response within weeks. Search engine optimisation and brand building usually take several months. We will give you a realistic timeline before you commit.',
+  },
+  {
+    q: 'What kinds of businesses do you work with?',
+    a: 'Our case studies include a retail start-up, a 3D printing business and a hospital. We work with small and growing organisations that want a clear plan and a team they can talk to directly.',
+  },
 ];

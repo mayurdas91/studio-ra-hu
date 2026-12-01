@@ -1,33 +1,13 @@
 ---
-// One sun-shape mark per practice. Drawn in currentColor so CSS can recolour it.
+// One simple line icon per practice, drawn in currentColor.
 interface Props { id: string; }
 const { id } = Astro.props;
 ---
 
-<svg class="svc-icon" viewBox="0 0 56 56" aria-hidden="true">
-  {id === 'digital-marketing' && <circle cx="28" cy="28" r="27" fill="currentColor" />}
-  {id === 'brand' && (
-    <>
-      <path d="M1 28a27 27 0 0 1 54 0z" fill="currentColor" />
-      <rect x="1" y="34" width="54" height="4" fill="currentColor" />
-    </>
-  )}
-  {id === 'video' && (
-    <>
-      <circle cx="28" cy="28" r="25" fill="none" stroke="currentColor" stroke-width="4" />
-      <path d="M23 18l14 10-14 10z" fill="currentColor" />
-    </>
-  )}
-  {id === 'software' && (
-    <>
-      <rect x="2" y="2" width="52" height="52" rx="26" fill="none" stroke="currentColor" stroke-width="4" />
-      <path d="M20 22l-7 6 7 6M36 22l7 6-7 6" fill="none" stroke="currentColor" stroke-width="4" />
-    </>
-  )}
-  {id === 'customer-success' && (
-    <>
-      <circle cx="20" cy="28" r="17" fill="currentColor" />
-      <circle cx="36" cy="28" r="17" fill="none" stroke="currentColor" stroke-width="4" />
-    </>
-  )}
+<svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  {id === 'digital-marketing' && (<><path d="M6 38 L18 26 L26 32 L42 12" /><path d="M32 12h10v10" /></>)}
+  {id === 'brand' && (<><path d="M24 6 L40 14 V26 C40 34 33 40 24 43 C15 40 8 34 8 26 V14Z" /><path d="M17 24 L22 29 L31 19" /></>)}
+  {id === 'video' && (<><rect x="5" y="10" width="38" height="28" rx="6" /><path d="M20 18 L31 24 L20 30Z" fill="currentColor" /></>)}
+  {id === 'software' && (<><path d="M17 15 L7 24 L17 33M31 15 L41 24 L31 33" /><path d="M27 10 L21 38" /></>)}
+  {id === 'customer-success' && (<><circle cx="17" cy="17" r="7" /><path d="M5 40c0-7 5-12 12-12s12 5 12 12" /><path d="M31 11a7 7 0 0 1 0 13M36 29c4 1 7 5 7 11" /></>)}
 </svg>

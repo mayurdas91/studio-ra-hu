@@ -37,13 +37,15 @@ npm run build    # outputs to dist/
 5. Add `results:` only with numbers the client has verified.
 6. Remove `placeholder: true` when the write-up is final. That hides the draft flag.
 
-## Design: "Sunrise"
+## Design: clean agency look
 
-- Colours, fonts and layout live in `src/styles/global.css` (tokens at the top).
-- Fonts (Unbounded and Hanken Grotesk) are self-hosted from npm, so there's no Google Fonts request.
-- The logo is `src/assets/brand/logo-mask.png`, a transparent cut-out used as a CSS mask. It takes the colour of the text around it: set `color` on `.logo` to recolour it.
-- The figures on the rising sun (10+ Years, 120+ Projects) are `stats` in `src/data/site.ts`.
-- Case studies without a cover image get sun-motif artwork automatically (`src/components/CaseArt.astro`).
+- Colours, type and layout live in `src/styles/global.css` (tokens at the top): warm white, deep navy and one orange accent, set in Manrope (self-hosted from npm, so no Google Fonts request).
+- The hero headline is a fixed first line plus a typewriter line. Phrases are `heroPhrases` in `src/data/site.ts`; the typing logic is `startTypewriter` in `src/layouts/Base.astro`. A hidden copy of the longest phrase reserves the line's space, so the layout never shifts. Under `prefers-reduced-motion` the first phrase stays as static text, and screen readers get the full sentence.
+- Hero artwork is `src/components/Collage.astro`; placeholder case-study art is `CaseArt.astro`.
+- Motion (all in `src/layouts/Base.astro`): scroll progress bar, line-by-line headline reveal, count-up stats, layered parallax, scroll-lit statement words, a marquee that leans with scroll speed, cursor spotlight and magnetic buttons. Everything is switched off under `prefers-reduced-motion`.
+- SEO: per-page titles and descriptions, ProfessionalService, WebSite and FAQPage JSON-LD, canonical and Open Graph tags, `sitemap.xml` (`src/pages/sitemap.xml.ts`) and `public/robots.txt`.
+- The logo is `src/assets/brand/logo-mask.png`, a transparent cut-out used as a CSS mask. Set `color` on `.logo` to recolour it.
+- Placeholder case studies (`placeholder: true`) are hidden from the public site until you finish them.
 
 ## Contact form
 
