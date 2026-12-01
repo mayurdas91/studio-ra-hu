@@ -4,12 +4,17 @@ import ContactForm from '../components/ContactForm.astro';
 import { site } from '../data/site';
 ---
 
-<Base title="Contact" description="Tell Studio Ra Hu what you are building, where it is stuck, or what has to change.">
+<Base fullTitle="Contact Studio Ra Hu | Book a Consultation" description="Tell Studio Ra Hu about your business and what you would like to change. We will reply with questions and a suggested first step.">
   <section class="contact">
     <div data-reveal>
-      <p class="label">Contact</p>
-      <h1>Tell us what's <em style="font-style:normal;color:var(--rust)">broken.</em></h1>
-      <p class="lede">Two or three lines is plenty. What you're building, where it's stuck, what has to change. We'll write back with questions, not a brochure.</p>
+      <p class="eyebrow">Contact</p>
+      <h1>Let’s talk about <em>your goals.</em></h1>
+      <p class="lede">Share a few lines about your business and what is not working as well as it should. We will reply with a few questions and a suggested first step.</p>
+      <ul class="contact-points">
+        <li>No brief or budget needed for a first conversation.</li>
+        <li>You will hear from us with questions, not a standard proposal.</li>
+        <li>You choose whether to go further.</li>
+      </ul>
       {(site.email || site.linkedin) && (
         <div class="contact-alt">
           {site.email && <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>}

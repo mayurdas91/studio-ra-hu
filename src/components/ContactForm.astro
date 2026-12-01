@@ -9,13 +9,13 @@ const next = new URL(url('/thanks/'), Astro.site).href;
   <input type="hidden" name="_template" value="table" />
   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
 
-  <label for="cf-name">Name</label>
-  <input id="cf-name" required name="name" placeholder="Who's asking?" autocomplete="name" />
-  <label for="cf-email">Email</label>
-  <input id="cf-email" required type="email" name="email" placeholder="Where we reply" autocomplete="email" />
+  <label for="cf-name">Full name</label>
+  <input id="cf-name" required name="name" placeholder="Your name" autocomplete="name" />
+  <label for="cf-email">Email address</label>
+  <input id="cf-email" required type="email" name="email" placeholder="you@company.com" autocomplete="email" />
   <label for="cf-company">Company <span class="opt">(optional)</span></label>
-  <input id="cf-company" name="company" placeholder="Who you're asking for" autocomplete="organization" />
-  <label for="cf-message">What's the problem?</label>
-  <textarea id="cf-message" required name="message" rows="5" placeholder="Two or three lines is plenty."></textarea>
-  <button type="submit" data-magnetic>Send it →</button>
+  <input id="cf-company" name="company" placeholder="Company name" autocomplete="organization" />
+  <label for="cf-message">How can we help?</label>
+  <textarea id="cf-message" required name="message" rows="5" placeholder="A few lines about your business and what you would like to change."></textarea>
+  <button type="submit" data-magnetic>Send message →</button>
 </form>

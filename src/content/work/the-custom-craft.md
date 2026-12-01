@@ -1,5 +1,5 @@
 ---
-title: A 3D printing business that needed its website to explain the craft, then sell it.
+title: Research-led content and site structure for a 3D printing business.
 sector: 3D printing and e-commerce content
 client: The Custom Craft
 order: 2
@@ -21,11 +21,11 @@ The Custom Craft (thecustomcraft.in) is built around 3D printing. Most of its cu
 
 ## The challenge
 
-A specialist earns trust by knowing the subject cold. The site needed a layout that walked visitors somewhere useful, content that answered the questions they were really asking, and enough depth of writing that both search engines and customers would treat The Custom Craft as a credible source on 3D printing.
+A specialist business earns trust by showing that it knows its subject. The site needed a layout that walked visitors somewhere useful, content that answered the questions they were really asking, and enough depth of writing that both search engines and customers would treat The Custom Craft as a credible source on 3D printing.
 
 ## What we did
 
-We started by learning 3D printing properly. Everything written afterwards had to rest on that, not on the generic copy every printing shop recycles.
+We started by learning 3D printing properly. Everything written afterwards had to rest on that, not on the generic copy common across the industry.
 
 From the research we worked out the site's layout and what each page needed to say, so a visitor could find what they wanted and move toward an enquiry or an order.
 

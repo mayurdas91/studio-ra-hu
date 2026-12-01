@@ -2,20 +2,36 @@
 import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { site, url } from '../data/site';
-import '@fontsource/saira-stencil-one';
-import '@fontsource/special-elite';
-import '@fontsource-variable/space-grotesk';
+import { services, site, url } from '../data/site';
+import '@fontsource-variable/manrope';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Full <title>, for pages that need the primary keywords up front. */
+  fullTitle?: string;
+  /** Extra JSON-LD nodes for this page (e.g. FAQPage). */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description = site.description } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Marketing, brand, video and software`;
+const { title, description = site.description, schema = [] } = Astro.props;
+const fullTitle =
+  Astro.props.fullTitle ?? (title ? `${title} | ${site.name}` : `${site.name} | Digital Marketing & Brand Agency`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const origin = Astro.site?.origin ?? '';
+const graph = [
+  {
+    '@type': 'ProfessionalService',
+    '@id': `${origin}/#studio`,
+    name: site.name,
+    url: `${origin}/`,
+    description: site.description,
+    serviceType: services.map((s) => s.title),
+  },
+  { '@type': 'WebSite', '@id': `${origin}/#website`, url: `${origin}/`, name: site.name, publisher: { '@id': `${origin}/#studio` } },
+  ...schema,
+];
 ---
 
 <!doctype html>
@@ -28,11 +44,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href={url('/favicon.png')} />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
-    <meta name="theme-color" content="#0d0d0c" />
+    <meta name="theme-color" content="#0e1a2b" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <ClientRouter />
   </head>
@@ -75,6 +97,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
         document.querySelectorAll('[data-reveal]:not(.is-in), .split:not(.is-in), [data-count]').forEach((el) => io?.observe(el));
 
+        startTypewriter();
+
         // Cursor spotlight on cards
         document.querySelectorAll<HTMLElement>('.svc').forEach((card) => {
           card.addEventListener('pointermove', (e) => {
@@ -105,6 +129,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           }
         }
       }
+
+      // Typewriter: type a phrase, hold, backspace, move to the next. The box is sized by
+      // a hidden copy of the longest phrase (see index.astro), so nothing around it shifts.
+      let twTimer: number | undefined;
+      function startTypewriter() {
+        clearTimeout(twTimer);
+        const el = document.querySelector<HTMLElement>('[data-typewriter]');
+        if (!el || reduce()) return; // reduced motion: the first phrase stays as static text
+        const phrases: string[] = JSON.parse(el.dataset.phrases || '[]');
+        if (phrases.length < 2) return;
+        let i = 0, n = phrases[0].length, deleting = true;
+        const step = () => {
+          const word = phrases[i];
+          el.textContent = word.slice(0, n);
+          let wait: number;
+          if (!deleting && n === word.length) { deleting = true; wait = 1700; }          // hold the finished phrase
+          else if (deleting && n === 0) { deleting = false; i = (i + 1) % phrases.length; wait = 350; }
+          else { n += deleting ? -1 : 1; wait = deleting ? 38 : 70; }
+          twTimer = window.setTimeout(step, wait);
+        };
+        twTimer = window.setTimeout(step, 1900);
+      }
+      document.addEventListener('astro:before-swap', () => clearTimeout(twTimer));
 
       // Scroll-linked motion, one rAF per frame.
       let ticking = false, lastY = scrollY, vel = 0, decaying = false;

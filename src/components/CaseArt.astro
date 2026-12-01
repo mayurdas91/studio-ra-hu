@@ -1,44 +1,42 @@
 ---
-// Placeholder artwork for a case study without a cover image: six torn-paper and
-// stencil collages in the site's palette, picked by the case study's position.
-import { rough, rect, arcBand } from '../lib/rough';
+// Placeholder artwork for a case study without a cover image: six clean geometric
+// compositions in the site palette, picked by the case study's position.
 interface Props { variant: number; }
 const v = ((Astro.props.variant - 1) % 6 + 6) % 6;
-const bg = ['#0d0d0c', '#ff5a24', '#ebe5d5', '#23211e', '#ebe5d5', '#0d0d0c'][v];
+const bg = ['#0e1a2b', '#ff5a24', '#ece7dc', '#22385a', '#0e1a2b', '#f4f1ea'][v];
 ---
 
 <div class="case-art" style={`background:${bg}`}>
   <svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-    <g>
     {v === 0 && (<>
-      <path d={rough("M40 60 L250 40 L270 220 L58 244Z")} fill="#ebe5d5" />
-      <path d={rough("M150 110 L370 90 L360 250 L160 262Z")} fill="#ff5a24" />
-      <g fill="#0d0d0c"><path d={rough(rect(70, 86, 16, 120), 2, 12)}  /><path d={rough(rect(96, 86, 6, 120), 2, 12)}  /><path d={rough(rect(112, 86, 22, 120), 2, 12)}  /></g>
+      <rect x="50" y="60" width="150" height="180" rx="18" fill="#f4f1ea" />
+      <rect x="170" y="90" width="180" height="150" rx="18" fill="#ff5a24" />
+      <rect x="74" y="88" width="70" height="10" rx="5" fill="#0e1a2b" /><rect x="74" y="110" width="100" height="8" rx="4" fill="#0e1a2b" opacity=".3" />
     </>)}
     {v === 1 && (<>
-      <path d={rough("M30 40 L370 30 L380 270 L24 262Z")} fill="#0d0d0c" />
-      <path d={rough("M60 90 L200 80 L196 130 L64 140Z M60 170 L300 160 L296 210 L64 222Z")} fill="#ff5a24" />
-      <path d={rough("M300 60 L350 56 L346 120 L296 124Z")} fill="#ebe5d5" />
+      <rect x="40" y="50" width="320" height="200" rx="22" fill="#0e1a2b" />
+      <rect x="66" y="82" width="170" height="26" rx="13" fill="#ff5a24" /><rect x="66" y="126" width="240" height="14" rx="7" fill="#f4f1ea" opacity=".85" /><rect x="66" y="152" width="200" height="14" rx="7" fill="#f4f1ea" opacity=".45" />
+      <circle cx="310" cy="210" r="22" fill="#ff5a24" />
     </>)}
     {v === 2 && (<>
-      <g fill="#0d0d0c">{[[110,230],[270,350],[-15,50],[95,128]].map(([a, b]) => <path d={rough(arcBand(190, 160, 72, 20, a * Math.PI / 180, b * Math.PI / 180))} />)}</g>
-      <path d={rough("M170 140 L220 190 L204 206 L154 156Z M220 140 L204 124 L154 174 L170 190Z")} fill="#ff5a24" />
-      <path d={rough(rect(280, 30, 86, 30), 2, 12)} fill="#e3cf5b" transform="rotate(8 320 45)" />
+      <circle cx="200" cy="150" r="82" fill="none" stroke="#0e1a2b" stroke-width="16" />
+      <circle cx="200" cy="150" r="30" fill="#ff5a24" />
+      <circle cx="318" cy="76" r="14" fill="#0e1a2b" />
     </>)}
     {v === 3 && (<>
-      <path d={rough("M60 220 L120 60 L200 70 L150 230Z")} fill="#ff5a24" />
-      <path d={rough("M170 230 L240 54 L320 60 L270 236Z")} fill="#ebe5d5" />
-      <g fill="#ff5a24">{[0,1,2,3,4,5].map((i) => <circle cx={300 + (i % 3) * 22} cy={150 + Math.floor(i / 3) * 24} r={4 + i} />)}</g>
+      <g fill="#f4f1ea">{[60, 100, 80, 140, 120, 180].map((h, i) => <rect x={70 + i * 46} y={250 - h} width="30" height={h} rx="8" opacity={i === 5 ? 1 : 0.8} />)}</g>
+      <rect x={70 + 5 * 46} y="70" width="30" height="180" rx="8" fill="#ff5a24" />
     </>)}
     {v === 4 && (<>
-      <path d={rough("M30 50 L330 36 L370 150 L340 266 L40 250Z")} fill="#0d0d0c" />
-      <g fill="#ebe5d5">{Array.from({ length: 40 }, (_, i) => <circle cx={60 + (i % 8) * 34} cy={74 + Math.floor(i / 8) * 34} r={1.5 + ((i % 8) + Math.floor(i / 8)) * .55} />)}</g>
-      <path d={rough("M250 190 L370 176 L366 236 L252 250Z")} fill="#ff5a24" />
+      <g fill="#22385a">{Array.from({ length: 48 }, (_, i) => <circle cx={52 + (i % 8) * 42} cy={52 + Math.floor(i / 8) * 40} r="4" />)}</g>
+      <rect x="140" y="90" width="190" height="120" rx="18" fill="#ff5a24" />
+      <rect x="168" y="120" width="90" height="12" rx="6" fill="#0e1a2b" /><rect x="168" y="144" width="130" height="10" rx="5" fill="#0e1a2b" opacity=".4" />
     </>)}
     {v === 5 && (<>
-      <path d={rough("M0 40 H400 V62 H0Z M0 96 H400 V132 H0Z M0 166 H400 V218 H0Z")} fill="#ff5a24" />
-      <path d={rough("M96 40 L248 270 L196 276 L50 52Z")} fill="#ebe5d5" />
+      <rect x="40" y="56" width="320" height="26" rx="13" fill="#0e1a2b" />
+      <rect x="40" y="104" width="220" height="26" rx="13" fill="#ff5a24" />
+      <rect x="40" y="152" width="270" height="26" rx="13" fill="#0e1a2b" opacity=".35" />
+      <circle cx="320" cy="228" r="26" fill="#0e1a2b" />
     </>)}
-    </g>
   </svg>
 </div>

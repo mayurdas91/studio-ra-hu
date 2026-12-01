@@ -29,7 +29,7 @@ const serviceNames = d.services
   <article>
     <header class="cs-hero">
       <a class="cs-back" href={url('/work/')}>← All work</a>
-      <p class="label" style="margin-top:40px">Case {String(d.order).padStart(2, '0')} / {d.sector}</p>
+      <p class="eyebrow" style="margin-top:40px">Case {String(d.order).padStart(2, '0')} / {d.sector}</p>
       <h1 transition:name={`case-title-${entry.id}`}>{d.title}</h1>
       {d.placeholder && <div class="draft-flag">DRAFT · replace the bracketed text in src/content/work/{entry.id}.md</div>}
     </header>
@@ -60,11 +60,11 @@ const serviceNames = d.services
 
     <div class="cs-body">
       <aside data-reveal>
-        <p class="label">Process</p>
+        <p class="eyebrow">Process</p>
         <ol>{d.steps.map((s) => <li>{s}</li>)}</ol>
         {sections.length > 0 && (
           <>
-            <p class="label" style="margin-top:40px">ON THIS PAGE</p>
+            <p class="eyebrow" style="margin-top:40px">ON THIS PAGE</p>
             <ol>{sections.map((h) => <li><a href={`#${h.slug}`} style="text-decoration:none">{h.text}</a></li>)}</ol>
           </>
         )}

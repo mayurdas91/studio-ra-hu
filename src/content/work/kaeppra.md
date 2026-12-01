@@ -1,5 +1,5 @@
 ---
-title: A name worth remembering, and a dashboard that shows where the money is stuck.
+title: Naming, identity and an inventory dashboard for a new retail brand.
 sector: Retail branding and business intelligence
 client: Kaeppra
 order: 1
@@ -23,13 +23,13 @@ Kaeppra is a retail business in Delhi and the NCR. When it came to us it had no 
 
 ## The challenge
 
-Outside, it looked like every other shop on the street. Inside, nobody could say with confidence which products moved and which were quietly sitting on the owners' money. Two problems, one business: be remembered, and know your own numbers.
+Outside, the shop looked like every other on the street. Inside, the owners could not say with confidence which products were selling and which were tying up their capital. The business needed to be remembered by customers and to understand its own numbers.
 
 ## What we did
 
-The name came first. Kaeppra sounds regal, rolls off the tongue and is hard to forget, which is most of what a shop name has to do. We drew the logo and chose the colours around it, then pushed the same identity onto visiting cards, banners and signboards. A customer meets the same mark on the street, in the shop and in their hand.
+The name came first. Kaeppra sounds regal, is easy to say and is easy to remember, which is most of what a shop name has to do. We drew the logo and chose the colours around it, then pushed the same identity onto visiting cards, banners and signboards. A customer meets the same mark on the street, in the shop and in their hand.
 
-Then the unglamorous part. We built an inventory system in Excel and put a dashboard on top of it. The dashboard flags the products that are losing the business capital, so a slow mover is spotted early instead of discovered late.
+Then we turned to operations. We built an inventory system in Excel and put a dashboard on top of it. The dashboard flags the products that are losing the business capital, so slow-moving stock is spotted early rather than discovered late.
 
 We also got Kaeppra into a community of Delhi and NCR retailers. That brought referrals, shared know-how and new business.
 
@@ -47,4 +47,4 @@ Across counting, reordering, reconciling and reporting, the time saved averaged 
 
 Kaeppra now has a name people remember and a look that holds together across cards, banners and signboards. It also has an inventory system that shows the owners where their money is working and where it is stuck.
 
-The work brought 11 more stable leads and added an average of ₹2 lakh to monthly earnings. The team got back about six hours across operations, and put them into running the shop.
+The work brought 11 more stable leads and added an average of ₹2 lakh to monthly earnings. The team recovered about six hours across operations, which it now spends on running and growing the shop.

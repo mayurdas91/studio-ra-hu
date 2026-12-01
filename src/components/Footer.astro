@@ -1,16 +1,25 @@
 ---
-import { url } from '../data/site';
+import { services, site, url } from '../data/site';
 ---
 
 <footer>
-  <a class="brand" href={url('/')}>
-    <span class="logo" aria-hidden="true"></span>
-    Studio Ra Hu
-  </a>
-  <nav aria-label="Footer">
-    <a href={url('/services/')}>Services</a>
-    <a href={url('/work/')}>Work</a>
-    <a href={url('/contact/')}>Contact</a>
-  </nav>
-  <span>© {new Date().getFullYear()} · Be impossible to scroll past.</span>
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href={url('/')}><span class="logo" aria-hidden="true"></span>Studio Ra Hu</a>
+      <p>{site.tagline}</p>
+    </div>
+    <nav aria-label="Services">
+      <h2>Services</h2>
+      <ul>{services.map((s) => <li><a href={url(`/services/#${s.id}`)}>{s.title}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Studio">
+      <h2>Studio</h2>
+      <ul>
+        <li><a href={url('/services/')}>All services</a></li>
+        <li><a href={url('/work/')}>Case studies</a></li>
+        <li><a href={url('/contact/')}>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="foot-base">© {new Date().getFullYear()} Studio Ra Hu. All rights reserved.</p>
 </footer>

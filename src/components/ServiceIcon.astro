@@ -1,39 +1,13 @@
 ---
-// One stencil-cut mark per practice. Drawn in currentColor so CSS can recolour it.
+// One simple line icon per practice, drawn in currentColor.
 interface Props { id: string; }
 const { id } = Astro.props;
 ---
 
-<svg class="svc-icon" viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="butt">
-  {id === 'digital-marketing' && (
-    <>
-      <path d="M10 30 A18 18 0 0 1 24 12 M32 11 A18 18 0 0 1 46 28 M45 36 A18 18 0 0 1 28 46 M20 45 A18 18 0 0 1 10 38" />
-      <path d="M28 4v8M28 44v8M4 28h8M44 28h8" stroke-width="4" />
-      <rect x="25" y="25" width="6" height="6" fill="currentColor" stroke="none" />
-    </>
-  )}
-  {id === 'brand' && (
-    <>
-      <path d="M8 8h18M32 8h16v18M48 32v16H30M24 48H8V30" />
-      <path d="M17 39 L39 17" stroke-width="7" />
-    </>
-  )}
-  {id === 'video' && (
-    <>
-      <path d="M6 10h18M32 10h18M6 46h12M26 46h24" />
-      <path d="M22 19 L40 28 L22 37Z" fill="currentColor" stroke="none" />
-    </>
-  )}
-  {id === 'software' && (
-    <>
-      <path d="M20 14 L8 28 L20 42M36 14 L48 28 L36 42" />
-      <path d="M32 10 L24 46" stroke-width="3.5" />
-    </>
-  )}
-  {id === 'customer-success' && (
-    <>
-      <path d="M6 20h24v16H6zM26 14h24v28" />
-      <rect x="36" y="22" width="8" height="8" fill="currentColor" stroke="none" />
-    </>
-  )}
+<svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  {id === 'digital-marketing' && (<><path d="M6 38 L18 26 L26 32 L42 12" /><path d="M32 12h10v10" /></>)}
+  {id === 'brand' && (<><path d="M24 6 L40 14 V26 C40 34 33 40 24 43 C15 40 8 34 8 26 V14Z" /><path d="M17 24 L22 29 L31 19" /></>)}
+  {id === 'video' && (<><rect x="5" y="10" width="38" height="28" rx="6" /><path d="M20 18 L31 24 L20 30Z" fill="currentColor" /></>)}
+  {id === 'software' && (<><path d="M17 15 L7 24 L17 33M31 15 L41 24 L31 33" /><path d="M27 10 L21 38" /></>)}
+  {id === 'customer-success' && (<><circle cx="17" cy="17" r="7" /><path d="M5 40c0-7 5-12 12-12s12 5 12 12" /><path d="M31 11a7 7 0 0 1 0 13M36 29c4 1 7 5 7 11" /></>)}
 </svg>

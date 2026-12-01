@@ -7,23 +7,26 @@ import { services, process, url } from '../data/site';
 const work = (await getCollection('work')).filter((w) => !w.data.placeholder);
 const relatedTo = (id: string) =>
   work.filter((w) => w.data.services.includes(id)).sort((a, b) => a.data.order - b.data.order);
-const lines = ['Five practices.', 'Use one,', '<em>or stack them.</em>'];
 ---
 
-<Base title="Services" description="Digital marketing, brand management, video production, software development and customer success. Pick one practice or let us wire them together.">
-  <section class="page-hero">
-    <span class="drift" data-parallax aria-hidden="true" style="top:30%">Services</span>
-    <p class="label" data-reveal>Services</p>
-    <h1 class="split" aria-label="Five practices. Use one, or stack them.">
-      {lines.map((l, i) => <span class="line" aria-hidden="true" style={`--n:${i}`}><span set:html={l} /></span>)}
+<Base
+  fullTitle="Marketing, Branding, Video & Software Services | Studio Ra Hu"
+  description="Digital marketing and SEO, brand management, video production, software development and customer success management. Use one practice or combine them under a single plan."
+>
+  <section class="page-hero on-navy">
+    <span class="drift" data-parallax aria-hidden="true" style="top:26%">Services</span>
+    <p class="eyebrow" data-reveal>Services</p>
+    <h1 class="split">
+      <span class="line" style="--n:0"><span>Marketing, branding</span></span>
+      <span class="line" style="--n:1"><span>and technology, <em>together.</em></span></span>
     </h1>
-    <p class="lede" data-reveal style="--i:3">Most clients arrive with one problem and discover it has neighbours. A logo with no website behind it. A launch video with nowhere to send people. Take a single practice, or let us wire them together.</p>
-    <nav class="service-jump" aria-label="Practices" data-reveal style="--i:4">
+    <p class="lede" data-reveal style="--i:2">Most businesses come to us with one problem and find it has neighbours: a new logo with no website behind it, or a launch video with nowhere to send people. Choose a single practice, or let us plan them as one.</p>
+    <nav class="service-jump" aria-label="Service practices" data-reveal style="--i:3">
       {services.map((s, i) => <a href={`#${s.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{s.title}</a>)}
     </nav>
   </section>
 
-  <section class="section on-bone torn">
+  <section class="section">
     <div class="wrap">
       {services.map((s, i) => {
         const related = relatedTo(s.id);
@@ -31,47 +34,47 @@ const lines = ['Five practices.', 'Use one,', '<em>or stack them.</em>'];
           <div class="service-row" id={s.id} data-reveal>
             <div class="head">
               <ServiceIcon id={s.id} />
-              <span class="num">{String(i + 1).padStart(2, '0')} / 05</span>
+              <span class="num">{String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}</span>
               <h2>{s.title}</h2>
               <p>{s.summary}</p>
-              <p class="needs"><b>You might need this if</b>{s.needs}</p>
+              <p class="needs"><b>This may be right for you if</b>{s.needs}</p>
               {related.length > 0 && (
                 <p class="related">
-                  Seen in the work:{' '}
+                  See it in practice:{' '}
                   {related.map((r, j) => (
                     <>{j > 0 && ', '}<a href={url(`/work/${r.id}/`)}>{r.data.sector}</a></>
                   ))}
                 </p>
               )}
             </div>
-            <ul class="service-list">{s.deliverables.map((d) => <li>{d}</li>)}</ul>
+            <ul class="service-list" aria-label={`${s.title} services`}>{s.deliverables.map((d) => <li>{d}</li>)}</ul>
           </div>
         );
       })}
     </div>
   </section>
 
-  <section class="section process">
+  <section class="section on-sand">
     <div class="wrap">
       <div class="section-title" data-reveal>
-        <h2>How it goes</h2>
-        <p>Five steps. No mystery.</p>
+        <div>
+          <p class="eyebrow">How we work</p>
+          <h2>Five steps, shared with you at every stage.</h2>
+        </div>
       </div>
       <div class="steps">
         {process.map((p, i) => (
-          <div data-reveal style={`--i:${i}`}>
-            <span>{String(i + 1).padStart(2, '0')}</span>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-          </div>
+          <div data-reveal style={`--i:${i}`}><span>{String(i + 1).padStart(2, '0')}</span><h3>{p.title}</h3><p>{p.text}</p></div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="statement">
-    <p class="label" data-reveal>Not sure what you need?</p>
-    <h2 data-reveal>Good. Start with the problem.</h2>
-    <p data-reveal><a class="button" href={url('/contact/')} data-magnetic>Tell us the problem →</a></p>
+  <section class="section on-navy">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Not sure where to start?</p>
+      <h2 data-reveal style="margin:18px 0 24px;max-width:20ch">Tell us about your business and we will suggest a first step.</h2>
+      <div class="actions" data-reveal><a class="button" href={url('/contact/')} data-magnetic>Book a consultation →</a></div>
+    </div>
   </section>
 </Base>

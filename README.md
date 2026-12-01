@@ -37,14 +37,14 @@ npm run build    # outputs to dist/
 5. Add `results:` only with numbers the client has verified.
 6. Remove `placeholder: true` when the write-up is final. That hides the draft flag.
 
-## Design: concrete, tape and spray paint
+## Design: clean agency look
 
-- Colours, fonts and layout live in `src/styles/global.css` (tokens at the top). Stencil display type, typewriter labels, torn-paper section edges, photocopier grain.
-- Fonts (Saira Stencil One, Special Elite, Space Grotesk) are self-hosted from npm, so there's no Google Fonts request.
-- Textures are tiled bitmaps in `src/assets/brand/` (`grain.png`, `distress.png`). The hero collage is `src/components/Collage.astro`; case study placeholders are `CaseArt.astro`.
-- Motion (all in `src/layouts/Base.astro`): scroll progress bar, line-by-line headline reveal with a glitch jolt, scroll-lit manifesto words, count-up stats, layered parallax, marquee that leans with scroll speed, cursor spotlight, magnetic buttons. Every effect is switched off under `prefers-reduced-motion`.
+- Colours, type and layout live in `src/styles/global.css` (tokens at the top): warm white, deep navy and one orange accent, set in Manrope (self-hosted from npm, so no Google Fonts request).
+- The hero headline is a fixed first line plus a typewriter line. Phrases are `heroPhrases` in `src/data/site.ts`; the typing logic is `startTypewriter` in `src/layouts/Base.astro`. A hidden copy of the longest phrase reserves the line's space, so the layout never shifts. Under `prefers-reduced-motion` the first phrase stays as static text, and screen readers get the full sentence.
+- Hero artwork is `src/components/Collage.astro`; placeholder case-study art is `CaseArt.astro`.
+- Motion (all in `src/layouts/Base.astro`): scroll progress bar, line-by-line headline reveal, count-up stats, layered parallax, scroll-lit statement words, a marquee that leans with scroll speed, cursor spotlight and magnetic buttons. Everything is switched off under `prefers-reduced-motion`.
+- SEO: per-page titles and descriptions, ProfessionalService, WebSite and FAQPage JSON-LD, canonical and Open Graph tags, `sitemap.xml` (`src/pages/sitemap.xml.ts`) and `public/robots.txt`.
 - The logo is `src/assets/brand/logo-mask.png`, a transparent cut-out used as a CSS mask. Set `color` on `.logo` to recolour it.
-- The hero figures (10+ Years, 120+ Projects) are `stats` in `src/data/site.ts`.
 - Placeholder case studies (`placeholder: true`) are hidden from the public site until you finish them.
 
 ## Contact form

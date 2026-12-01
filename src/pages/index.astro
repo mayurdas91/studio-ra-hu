@@ -5,7 +5,7 @@ import CaseCard from '../components/CaseCard.astro';
 import ContactBand from '../components/ContactBand.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
 import Collage from '../components/Collage.astro';
-import { services, stats, url } from '../data/site';
+import { services, stats, clients, pillars, process, faqs, heroLead, heroPhrases, url } from '../data/site';
 
 const featured = (await getCollection('work'))
   .filter((e) => e.data.featured && !e.data.placeholder)
@@ -13,58 +13,86 @@ const featured = (await getCollection('work'))
   .slice(0, 3);
 
 const totalServices = services.reduce((n, s) => n + s.deliverables.length, 0);
-const heroLines = ['Be', 'impossible', 'to scroll', '<em>past.</em>'];
-const marquee = ['Marketing', 'Brand', 'Video', 'Software', 'Customer success'];
+const longest = heroPhrases.reduce((a, b) => (b.length > a.length ? b : a));
+const marquee = ['Digital marketing', 'Brand management', 'Video production', 'Software development', 'Customer success'];
 
-// Manifesto, split into words so scroll can light them one by one. "hot" words get the accent.
-const manifesto = "Nobody hates your website. They just don't remember it. That is the whole problem, and it is fixable. Say one thing clearly. Look like you mean it. Make the next step obvious.";
-const hot = new Set(['remember', 'fixable.', 'clearly.', 'mean', 'obvious.']);
-const words = manifesto.split(' ');
+// Statement, split into words so scroll can light them one by one. "hot" words get the accent colour.
+const statement = "Running a business is hard enough without wondering why your marketing is not working. You have a good product and a team that cares, yet the right customers still cannot find you, or find you and leave. It is rarely a lack of effort. It is usually a missing plan, and that can be fixed.";
+const hot = new Set(['missing', 'plan,', 'fixed.']);
+const words = statement.split(' ');
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
 
-<Base>
+<Base
+  fullTitle="Studio Ra Hu | Digital Marketing, Branding, Video & Software Agency"
+  description="Studio Ra Hu is a full-service marketing and branding studio. SEO, paid media, brand strategy, video production, software development and customer success, planned as one."
+  schema={[faqSchema]}
+>
   <section class="hero">
     <div class="hero-copy">
-      <p class="label" data-reveal>Marketing / Brand / Video / Software / Customer success</p>
-      <h1 class="split" aria-label="Be impossible to scroll past.">
-        {heroLines.map((l, i) => <span class="line" aria-hidden="true" style={`--n:${i}`}><span set:html={l} /></span>)}
+      <p class="eyebrow" data-reveal>Marketing · Branding · Video · Software · Customer success</p>
+      <h1 class="hero-title">
+        <span class="sr-only">{heroLead} {heroPhrases.join(', ')}.</span>
+        <span class="ht-static" aria-hidden="true">{heroLead}</span>
+        <span class="ht-dyn" aria-hidden="true">
+          <span class="ht-sizer">{longest}</span>
+          <span class="ht-live"><span data-typewriter data-phrases={JSON.stringify(heroPhrases)}>{heroPhrases[0]}</span><span class="ht-caret"></span></span>
+        </span>
       </h1>
-      <p class="lede" data-reveal style="--i:3">Studio Ra Hu does marketing, brand, video, software and customer success under one roof. Ten-plus years, 120+ projects, and a deep dislike of work that looks like everyone else's.</p>
-      <div class="actions" data-reveal style="--i:4">
-        <a class="button" href={url('/contact/')} data-magnetic>Tell us the problem →</a>
-        <a class="button-ghost" href={url('/work/')}>See the work</a>
+      <p class="lede" data-reveal style="--i:2">Studio Ra Hu is a full-service marketing and branding studio. We help growing businesses become easier to find, easier to trust and easier to choose, with one team and one plan behind every project.</p>
+      <div class="actions" data-reveal style="--i:3">
+        <a class="button" href={url('/contact/')} data-magnetic>Book a consultation →</a>
+        <a class="button-ghost" href={url('/work/')}>View our work</a>
       </div>
     </div>
-
-    <Collage>
-      <p class="stamp s1"><strong><span data-count={stats[0].value}>{stats[0].value}</span>{stats[0].suffix}</strong>{stats[0].label}</p>
-      <p class="stamp s2"><strong><span data-count={stats[1].value}>{stats[1].value}</span>{stats[1].suffix}</strong>{stats[1].label}</p>
-    </Collage>
+    <Collage />
   </section>
 
-  <div class="marquee-band" aria-label="What we do: marketing, brand, video, software, customer success">
+  <div class="stats" role="list" data-reveal>
+    {stats.map((s) => (
+      <div role="listitem"><strong><span data-count={s.value}>{s.value}</span><i>{s.suffix}</i></strong><span>{s.label}</span></div>
+    ))}
+  </div>
+
+  <section class="trust" aria-label="Selected clients">
+    <div class="wrap">
+      <p>Selected clients</p>
+      <ul>{clients.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </section>
+
+  <div class="marquee-band" aria-hidden="true">
     <div class="marquee">
       <div class="marquee-track">
-        {[...marquee, ...marquee, ...marquee, ...marquee].map((s, i) => <span class="marquee-item" aria-hidden="true">{s}</span>)}
+        {[...marquee, ...marquee, ...marquee, ...marquee].map((s) => <span class="marquee-item">{s}</span>)}
       </div>
     </div>
   </div>
 
-  <section class="manifesto on-bone torn">
-    <span class="drift" data-parallax aria-hidden="true" style="top:8%">Skipped</span>
+  <section class="statement-block">
+    <span class="drift" data-parallax aria-hidden="true" style="top:6%">Growth</span>
     <div class="wrap">
-      <p class="label" data-reveal>The problem</p>
-      <p class="scrub" aria-label={manifesto}>
-        {words.map((w) => <><span class:list={['w', { hot: hot.has(w) }]} aria-hidden="true">{w}</span>{' '}</>)}
+      <p class="eyebrow" data-reveal>We understand</p>
+      <p class="scrub">
+        <span class="sr-only">{statement}</span>
+        <span aria-hidden="true">{words.map((w) => <><span class:list={['w', { hot: hot.has(w) }]}>{w}</span>{' '}</>)}</span>
       </p>
+      <p class="statement-sub" data-reveal>We start by listening. Then we build a clear message, a consistent identity and a measurable plan around what we hear.</p>
     </div>
   </section>
 
-  <section id="services" class="section">
+  <section id="services" class="section on-sand">
     <div class="wrap">
       <div class="section-title" data-reveal>
-        <h2>What we do</h2>
-        <p>{totalServices} deliverables · {services.length} practices</p>
+        <div>
+          <p class="eyebrow">Our services</p>
+          <h2>Everything your growth needs, planned together.</h2>
+          <p>{services.length} integrated practices and {totalServices} specialist services, so strategy, creative and technology work from the same plan.</p>
+        </div>
       </div>
       <div class="svc-grid">
         {services.map((s, i) => (
@@ -73,22 +101,74 @@ const words = manifesto.split(' ');
             <span class="num">{String(i + 1).padStart(2, '0')}</span>
             <h3>{s.title}</h3>
             <p>{s.summary}</p>
-            <span class="go">Open the file →</span>
+            <span class="go">Explore {s.title.toLowerCase()} →</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section id="work" class="section on-bone torn">
-    <span class="drift" data-parallax aria-hidden="true" style="top:2%">Proof</span>
+  <section class="section on-navy">
+    <span class="drift" data-parallax aria-hidden="true" style="top:2%">Method</span>
     <div class="wrap" style="position:relative;z-index:1">
       <div class="section-title" data-reveal>
-        <h2>Work that moved something</h2>
-        <a class="text-link" href={url('/work/')}>All case studies →</a>
+        <div>
+          <p class="eyebrow">Why Studio Ra Hu</p>
+          <h2>A partner that stays accountable.</h2>
+          <p>Choosing an agency is a matter of trust. This is how we earn it.</p>
+        </div>
+      </div>
+      <div class="pillars">
+        {pillars.map((p, i) => (
+          <div data-reveal style={`--i:${i}`}><h3>{p.title}</h3><p>{p.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="section">
+    <div class="wrap">
+      <div class="section-title" data-reveal>
+        <div>
+          <p class="eyebrow">Case studies</p>
+          <h2>Results our clients can point to.</h2>
+        </div>
+        <a class="text-link" href={url('/work/')}>View all case studies →</a>
       </div>
       <div class="cases">
         {featured.map((entry, i) => <CaseCard entry={entry} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-sand">
+    <div class="wrap">
+      <div class="section-title" data-reveal>
+        <div>
+          <p class="eyebrow">Our process</p>
+          <h2>A clear path from first call to measurable results.</h2>
+        </div>
+      </div>
+      <div class="steps">
+        {process.map((p, i) => (
+          <div data-reveal style={`--i:${i}`}><span>{String(i + 1).padStart(2, '0')}</span><h3>{p.title}</h3><p>{p.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title" data-reveal>
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h2>Frequently asked questions.</h2>
+        </div>
+      </div>
+      <div class="faq" data-reveal>
+        {faqs.map((f) => (
+          <details><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
       </div>
     </div>
   </section>
