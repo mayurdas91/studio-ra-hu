@@ -400,6 +400,16 @@ button[type='submit']:hover { color: var(--navy); }
 .book-panel.is-embed { padding-bottom: 12px; }
 .book-panel header h2 { font-size: clamp(26px, 3.4vw, 36px); margin: 14px 0 10px; }
 .book-panel header p:last-child { color: var(--muted); margin-bottom: 20px; }
+.tz { margin: 0 0 16px; padding: 14px 16px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); min-height: 118px; }
+.tz p { margin: 0; }
+.tz-hours { font-weight: 600; color: var(--text); line-height: 1.5; }
+.tz-clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.tz-clocks[hidden], .tz-note[hidden] { display: none; }
+.tz-clocks p { display: grid; gap: 2px; padding: 8px 12px; border-radius: 10px; background: var(--white); border: 1px solid var(--line); min-width: 0; }
+.tz-k { font: 800 11px/1.3 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); overflow-wrap: anywhere; }
+.tz-v { font: 800 20px/1.2 var(--font); color: var(--navy); font-variant-numeric: tabular-nums; }
+.tz-note { margin-top: 10px !important; font-size: 13px; color: var(--muted); }
+@media (max-width: 480px) { .tz { padding: 12px; min-height: 0; } .tz-v { font-size: 18px; } }
 .book-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--navy); color: var(--white); font: 400 24px/1 var(--font); cursor: pointer; }
 .book-close:hover { background: var(--accent); color: var(--navy); }
 .book-panel form { display: grid; gap: 6px; border: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; margin: 0; }

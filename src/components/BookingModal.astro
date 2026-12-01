@@ -2,6 +2,11 @@
 import { site, url } from '../data/site';
 const next = new URL(url('/thanks/'), Astro.site).href;
 const live = Boolean(site.bookingUrl);
+const h = site.bookingHours;
+const fmt = (t: string) => {
+  const [hh, mm] = t.split(':').map(Number);
+  return `${hh % 12 || 12}${mm ? ':' + String(mm).padStart(2, '0') : ''} ${hh < 12 ? 'am' : 'pm'}`;
+};
 ---
 
 <!-- Opened by any link with [data-book] (see the script in Base.astro). Without JS those links
@@ -14,6 +19,16 @@ const live = Boolean(site.bookingUrl);
       <h2 id="book-title">Book a 30 minute call</h2>
       <p>A free, no-obligation conversation about your business and what a sensible first step could be.</p>
     </header>
+    {live && (
+      <section class="tz" aria-label="Call hours in two time zones" data-tz data-zone={h.zone} data-label={h.label} data-start={h.start} data-end={h.end}>
+        <p class="tz-hours" data-tz-hours>We take calls {fmt(h.start)} to {fmt(h.end)} {h.label}.</p>
+        <div class="tz-clocks" data-tz-clocks hidden>
+          <p><span class="tz-k">{h.place} ({h.label})</span><time class="tz-v" data-tz-host></time></p>
+          <p><span class="tz-k" data-tz-you-name>Your time</span><time class="tz-v" data-tz-you></time></p>
+        </div>
+        <p class="tz-note" data-tz-note hidden>Pick a slot below; Calendly shows it in your own time zone.</p>
+      </section>
+    )}
     {live ? (
       <div class="book-frame"><p class="book-loading">Loading calendar…</p></div>
     ) : (
@@ -53,4 +68,5 @@ const live = Boolean(site.bookingUrl);
 
 <script>
   import '../scripts/enquiry-form';
+  import '../scripts/booking-timezones';
 </script>

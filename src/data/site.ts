@@ -19,6 +19,11 @@ export const site = {
   // preferred times to Web3Forms (above).
   bookingUrl: 'https://calendly.com/mayur-das91/new-meeting',
 
+  // Hours shown in the booking popup's time zone panel. This is DISPLAY ONLY: set the real
+  // availability in Calendly (Availability > Weekly hours) and keep these two in step.
+  // zone is an IANA name, label is how it reads on the page, start/end are 24 h 'HH:MM'.
+  bookingHours: { zone: 'Asia/Kolkata', label: 'IST', place: 'India', start: '14:00', end: '18:00' },
+
   // Optional: shown on the contact page as a fallback. Leave '' to hide.
   email: '',
   linkedin: '',
