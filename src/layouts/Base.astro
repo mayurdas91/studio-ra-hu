@@ -214,7 +214,7 @@ const graph = [
         const frame = dlg.querySelector<HTMLElement>('.book-frame');
         if (frame && dlg.dataset.src && !frame.querySelector('iframe')) {
           const f = document.createElement('iframe');
-          f.src = dlg.dataset.src; f.title = 'Book a 30 minute call'; f.loading = 'lazy';
+          f.src = dlg.dataset.src + (dlg.dataset.src.includes('?') ? '&' : '?') + 'embed_type=Inline&embed_domain=' + location.hostname + '&hide_gdpr_banner=1'; f.title = 'Book a 30 minute call'; f.loading = 'lazy';
           f.setAttribute('allow', 'payment');
           frame.append(f);
         }

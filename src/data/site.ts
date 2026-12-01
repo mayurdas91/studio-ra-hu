@@ -11,17 +11,11 @@ export const site = {
   // activation link FormSubmit emails you.
   formEmail: 'mayur.das91@gmail.com',
 
-  // One-on-one 30 minute call booking. Paste your Cal.com or Calendly event link here
-  // (for example 'https://cal.com/your-name/30min'). It opens inside the "Book a 30 min
-  // call" popup. While this is '' the popup shows a request form instead, which emails
-  // the preferred times to formEmail above.
+  // PLACEHOLDER: paste your Calendly 30 minute event link here, for example
+  // 'https://calendly.com/your-name/30min'. It opens inside the "Book a 30 min call" popup.
+  // While this is '' the popup shows a simple request form instead, which emails the
+  // preferred times to formEmail above.
   bookingUrl: '',
-
-  // Live booking against Google Calendar: the serverless function in /api/book.js (Vercel).
-  // The popup shows free slots from your calendar and creates the event with a Meet link.
-  // Needs the GOOGLE_* environment variables on Vercel (see README). If the API is missing
-  // or unconfigured (GitHub Pages, Netlify, local dev), the popup falls back to the request form.
-  bookingApi: '/api/book',
 
   // Optional: shown on the contact page as a fallback. Leave '' to hide.
   email: '',
