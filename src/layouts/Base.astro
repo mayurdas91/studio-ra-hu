@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import BookingModal from '../components/BookingModal.astro';
 import { services, site, url } from '../data/site';
 import '@fontsource-variable/manrope';
 import '../styles/global.css';
@@ -66,6 +67,7 @@ const graph = [
       <slot />
     </main>
     <Footer />
+    <BookingModal />
 
     <script>
       const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -96,6 +98,9 @@ const graph = [
           }
         }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
         document.querySelectorAll('[data-reveal]:not(.is-in), .split:not(.is-in), [data-count]').forEach((el) => io?.observe(el));
+
+        // Count-ups start from 0 (only when JS runs and motion is allowed)
+        if (!reduce()) document.querySelectorAll<HTMLElement>('[data-count]:not(.is-in)').forEach((el) => { el.textContent = '0'; });
 
         startTypewriter();
 
@@ -165,6 +170,15 @@ const graph = [
           if (r.bottom < -200 || r.top > vh + 200) return;
           el.style.setProperty('--p', String(clamp((vh - r.top) / (vh + r.height))));
         });
+        // Process line draws itself as the section scrolls through the viewport
+        document.querySelectorAll<HTMLElement>('[data-draw]').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.bottom < -100 || r.top > vh + 100) return;
+          const p = clamp((vh * 0.7 - r.top) / (r.height * 0.9));
+          el.style.setProperty('--draw', p.toFixed(3));
+          const items = el.querySelectorAll<HTMLElement>(':scope > div');
+          items.forEach((d, i) => d.classList.toggle('lit', p >= (i + 0.15) / items.length));
+        });
         document.querySelectorAll<HTMLElement>('.scrub').forEach((el) => {
           const words = el.querySelectorAll<HTMLElement>('.w');
           const r = el.getBoundingClientRect();
@@ -188,6 +202,24 @@ const graph = [
         if (Math.abs(vel) > 0.05) requestAnimationFrame(decay);
         else { decaying = false; document.documentElement.style.setProperty('--v', '0'); }
       }
+      // Booking popup: any [data-book] link opens it (one delegated listener, survives page swaps).
+      document.addEventListener('click', (e) => {
+        const t = e.target as Element;
+        const dlg = document.getElementById('book-dialog') as HTMLDialogElement | null;
+        if (!dlg || typeof dlg.showModal !== 'function') return; // old browser: link goes to /contact/
+        if (t.closest('[data-book-close]') || t === dlg) { dlg.close(); return; }
+        const a = t.closest('a[data-book]');
+        if (!a || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey) return;
+        e.preventDefault();
+        const frame = dlg.querySelector<HTMLElement>('.book-frame');
+        if (frame && dlg.dataset.src && !frame.querySelector('iframe')) {
+          const f = document.createElement('iframe');
+          f.src = dlg.dataset.src + (dlg.dataset.src.includes('?') ? '&' : '?') + 'embed_type=Inline&embed_domain=' + location.hostname + '&hide_gdpr_banner=1'; f.title = 'Book a 30 minute call'; f.loading = 'lazy';
+          f.setAttribute('allow', 'payment');
+          frame.append(f);
+        }
+        if (!dlg.open) dlg.showModal();
+      }, true); // capture phase, so it runs before the page router sees the click
       addEventListener('scroll', onScroll, { passive: true });
       document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('js'));
       document.addEventListener('astro:page-load', () => { setup(); lastY = scrollY; frame(); });

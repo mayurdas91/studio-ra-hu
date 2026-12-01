@@ -1,0 +1,48 @@
+---
+import { site, url } from '../data/site';
+const next = new URL(url('/thanks/'), Astro.site).href;
+const live = Boolean(site.bookingUrl);
+---
+
+<!-- Opened by any link with [data-book] (see the script in Base.astro). Without JS those links
+     simply go to the contact page, so the CTA never dead-ends. -->
+<dialog id="book-dialog" class="book" aria-labelledby="book-title" data-src={live ? site.bookingUrl : ''}>
+  <div class="book-panel" class:list={{ 'is-embed': live }}>
+    <button class="book-close" type="button" data-book-close aria-label="Close">×</button>
+    <header>
+      <p class="eyebrow">One-on-one</p>
+      <h2 id="book-title">Book a 30 minute call</h2>
+      <p>A free, no-obligation conversation about your business and what a sensible first step could be.</p>
+    </header>
+    {live ? (
+      <div class="book-frame"><p class="book-loading">Loading calendar…</p></div>
+    ) : (
+      <form action={`https://formsubmit.co/${site.formEmail}`} method="POST">
+        <input type="hidden" name="_subject" value="New 30 min call request" />
+        <input type="hidden" name="_next" value={next} />
+        <input type="hidden" name="_template" value="table" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+        <label for="bk-name">Full name</label>
+        <input id="bk-name" name="name" required autocomplete="name" placeholder="Your name" />
+        <label for="bk-email">Email address</label>
+        <input id="bk-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+        <div class="bk-row">
+          <div><label for="bk-date">Preferred date</label><input id="bk-date" name="preferred_date" type="date" required /></div>
+          <div>
+            <label for="bk-time">Preferred time</label>
+            <select id="bk-time" name="preferred_time" required>
+              <option value="">Choose…</option>
+              <option>Morning (9 am to 12 pm)</option>
+              <option>Afternoon (12 pm to 4 pm)</option>
+              <option>Evening (4 pm to 7 pm)</option>
+            </select>
+          </div>
+        </div>
+        <label for="bk-note">What would you like to talk about? <span class="opt">(optional)</span></label>
+        <textarea id="bk-note" name="message" rows="3" placeholder="A line or two is plenty."></textarea>
+        <button type="submit">Request this call →</button>
+        <p class="book-note">We confirm the exact time by email, within one working day.</p>
+      </form>
+    )}
+  </div>
+</dialog>

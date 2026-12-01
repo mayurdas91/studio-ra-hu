@@ -33,6 +33,7 @@ const faqSchema = {
   schema={[faqSchema]}
 >
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-copy">
       <p class="eyebrow" data-reveal>Marketing · Branding · Video · Software · Customer success</p>
       <h1 class="hero-title">
@@ -45,7 +46,7 @@ const faqSchema = {
       </h1>
       <p class="lede" data-reveal style="--i:2">Studio Ra Hu is a full-service marketing and branding studio. We help growing businesses become easier to find, easier to trust and easier to choose, with one team and one plan behind every project.</p>
       <div class="actions" data-reveal style="--i:3">
-        <a class="button" href={url('/contact/')} data-magnetic>Book a consultation →</a>
+        <a class="button" href={url('/contact/')} data-book data-magnetic>Book a 30 min call →</a>
         <a class="button-ghost" href={url('/work/')}>View our work</a>
       </div>
     </div>
@@ -59,9 +60,21 @@ const faqSchema = {
   </div>
 
   <section class="trust" aria-label="Selected clients">
-    <div class="wrap">
-      <p>Selected clients</p>
-      <ul>{clients.map((c) => <li>{c}</li>)}</ul>
+    <p class="trust-label">Selected clients</p>
+    <div class="logos">
+      <div class="logo-track">
+        {[0, 1, 2, 3].map((copy) => (
+          <ul aria-hidden={copy > 0 ? 'true' : undefined}>
+            {clients.map((c) => (
+              <li>
+                {c.logo
+                  ? <img src={url(c.logo)} alt={copy === 0 ? c.name : ''} height="32" loading="lazy" decoding="async" />
+                  : <span class="wordmark"><b aria-hidden="true">{c.name[0]}</b>{c.name}</span>}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -149,7 +162,8 @@ const faqSchema = {
           <h2>A clear path from first call to measurable results.</h2>
         </div>
       </div>
-      <div class="steps">
+      <div class="steps" data-draw>
+        <span class="steps-line" aria-hidden="true"></span>
         {process.map((p, i) => (
           <div data-reveal style={`--i:${i}`}><span>{String(i + 1).padStart(2, '0')}</span><h3>{p.title}</h3><p>{p.text}</p></div>
         ))}

@@ -1,15 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { site } from '../data/site';
+import { site, url } from '../data/site';
 ---
 
-<Base fullTitle="Contact Studio Ra Hu | Book a Consultation" description="Tell Studio Ra Hu about your business and what you would like to change. We will reply with questions and a suggested first step.">
+<Base fullTitle="Contact Studio Ra Hu | Book a 30 Min Call" description="Tell Studio Ra Hu about your business and what you would like to change. We will reply with questions and a suggested first step.">
   <section class="contact">
     <div data-reveal>
       <p class="eyebrow">Contact</p>
       <h1>Let’s talk about <em>your goals.</em></h1>
       <p class="lede">Share a few lines about your business and what is not working as well as it should. We will reply with a few questions and a suggested first step.</p>
+      <div class="actions" style="margin-top:28px"><a class="button" href={url('/contact/')} data-book data-magnetic>Book a 30 min call →</a></div>
       <ul class="contact-points">
         <li>No brief or budget needed for a first conversation.</li>
         <li>You will hear from us with questions, not a standard proposal.</li>

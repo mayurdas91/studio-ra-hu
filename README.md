@@ -60,3 +60,10 @@ One-time setup: in the repo, go to **Settings → Pages → Build and deployment
 ### Custom domain later
 
 In `astro.config.mjs`, set `site` to your domain and `base` to `'/'`, then add the domain under Settings → Pages.
+
+## Booking a 30 minute call (Calendly)
+
+Every "Book a 30 min call" button opens a popup. To turn on live booking, create a free Calendly
+account, make a 30 minute One-on-One event type, connect your calendar, and paste the event link into
+`bookingUrl` in `src/data/site.ts`. Until then the popup shows a request form that emails your preferred
+time. Without JavaScript the buttons go to the contact page.
