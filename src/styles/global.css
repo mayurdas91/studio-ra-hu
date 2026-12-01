@@ -166,6 +166,9 @@ main { position: relative; display: block; }
 /* ---------- Reveal on scroll ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(36px); transition: opacity .9s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
+/* Hero copy is the LCP: never hold it at opacity 0 waiting for scripts. It only slides up. */
+.js .hero [data-reveal] { opacity: 1; transform: none; transition: none; animation: hero-rise .8s var(--ease) calc(var(--i, 0) * 90ms) both; }
+@keyframes hero-rise { from { transform: translateY(24px); } }
 .split .line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
 .split .line > span { display: inline-block; }
 .js .split .line > span { transform: translateY(112%); transition: transform 1s var(--ease); transition-delay: calc(var(--n, 0) * 110ms + 120ms); }
