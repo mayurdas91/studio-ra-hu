@@ -273,10 +273,21 @@ footer li a:hover { color: var(--accent); }
 .contact-alt { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; }
 form { display: grid; gap: 8px; padding: clamp(24px, 3vw, 44px); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 30px 60px -40px rgba(14, 26, 43, .4); }
 form label { font: 800 12px/1.3 var(--font); letter-spacing: .12em; text-transform: uppercase; margin-top: 10px; color: var(--navy); }
-form input, form textarea { font: 500 17px/1.4 var(--font); padding: 14px 16px; background: var(--paper); color: var(--text); border: 1.5px solid transparent; border-radius: 12px; width: 100%; transition: border-color .3s, background .3s; }
+form input:not(.hp), form textarea, form select { font: 500 17px/1.4 var(--font); padding: 14px 16px; background: var(--paper); color: var(--text); border: 1.5px solid transparent; border-radius: 12px; width: 100%; transition: border-color .3s, background .3s; }
 form input::placeholder, form textarea::placeholder { color: var(--muted); opacity: 1; }
-form input:focus-visible, form textarea:focus-visible { outline: 0; background: var(--white); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 90, 36, .2); }
+form input:focus-visible, form textarea:focus-visible, form select:focus-visible { outline: 0; background: var(--white); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 90, 36, .2); }
 form textarea { resize: vertical; min-height: 130px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+form [aria-invalid='true'] { border-color: #b3261e; }
+.field-err { margin: 0; min-height: 0; font: 600 13px/1.4 var(--font); color: #b3261e; }
+.field-err:empty { display: none; }
+.form-status { margin: 14px 0 0; font: 600 15px/1.5 var(--font); }
+.form-status:empty { display: none; }
+.form-status:focus { outline: 0; }
+.form-status[data-state='ok'] { padding: 14px 16px; border-radius: 12px; background: #e7f4ea; color: #1b5e2f; }
+.form-status[data-state='error'] { padding: 14px 16px; border-radius: 12px; background: #fdecea; color: #8c1d18; }
+form[aria-busy='true'] button[type='submit'] { opacity: .7; cursor: progress; }
+form button[type='submit']:disabled { cursor: not-allowed; }
 button[type='submit'] { margin-top: 22px; justify-self: start; --bg: var(--navy); --fg: var(--white); }
 button[type='submit']::after { background: var(--accent); }
 button[type='submit']:hover { color: var(--navy); }

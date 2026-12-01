@@ -6,15 +6,17 @@ export const site = {
   description:
     'Studio Ra Hu is a full-service digital marketing and branding studio. Strategy, creative, video, software and customer success from one team, built around measurable growth.',
 
-  // Contact form goes through FormSubmit (https://formsubmit.co), because
-  // static hosts can't run a server. Submit the form once and click the
-  // activation link FormSubmit emails you.
-  formEmail: 'mayur.das91@gmail.com',
+  // Forms are sent through Web3Forms (https://web3forms.com), because static hosts can't
+  // run a server. Submissions are emailed to the address tied to this access key.
+  // Web3Forms access keys are designed to be public, so it is fine to keep it here.
+  web3formsKey: 'ad6eb6ed-7d3a-4349-96ef-86be220bddf1',
+  web3formsEndpoint: 'https://api.web3forms.com/submit',
+  formSubject: 'New enquiry from studiorahu.vercel.app',
 
   // Your Calendly event link (a 30 minute One-on-One event). Example:
   // 'https://calendly.com/your-name/30min'. It opens inside the "Book a 30 min call" popup.
   // While this is '' the popup shows a simple request form instead, which emails the
-  // preferred times to formEmail above.
+  // preferred times to Web3Forms (above).
   bookingUrl: 'https://calendly.com/mayur-das91/new-meeting',
 
   // Optional: shown on the contact page as a fallback. Leave '' to hide.

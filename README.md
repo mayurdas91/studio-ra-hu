@@ -49,8 +49,8 @@ npm run build    # outputs to dist/
 
 ## Contact form
 
-GitHub Pages can't run server code, so the form posts to [FormSubmit](https://formsubmit.co).
-Set `formEmail` in `src/data/site.ts`, deploy, submit the form once, and click the activation link FormSubmit emails you.
+Static hosting can't run server code, so forms post to [Web3Forms](https://web3forms.com).
+The access key (`web3formsKey` in `src/data/site.ts`) is public by design; submissions are emailed to the address tied to it. Submit the live form once after deploying to confirm delivery.
 
 ## Deploying
 
