@@ -17,20 +17,23 @@ const live = Boolean(site.bookingUrl);
     {live ? (
       <div class="book-frame"><p class="book-loading">Loading calendar…</p></div>
     ) : (
-      <form action={`https://formsubmit.co/${site.formEmail}`} method="POST">
-        <input type="hidden" name="_subject" value="New 30 min call request" />
-        <input type="hidden" name="_next" value={next} />
-        <input type="hidden" name="_template" value="table" />
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+      <form action={site.web3formsEndpoint} method="POST" data-enquiry>
+        <input type="hidden" name="access_key" value={site.web3formsKey} />
+        <input type="hidden" name="subject" value="New 30 min call request from studiorahu.vercel.app" />
+        <input type="hidden" name="from_name" value="Studio Ra Hu website" />
+        <input type="hidden" name="redirect" value={next} />
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <label for="bk-name">Full name</label>
-        <input id="bk-name" name="name" required autocomplete="name" placeholder="Your name" />
+        <input id="bk-name" data-field name="name" required autocomplete="name" placeholder="Your name" aria-describedby="bk-name-err" />
+        <p class="field-err" id="bk-name-err" aria-live="polite"></p>
         <label for="bk-email">Email address</label>
-        <input id="bk-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+        <input id="bk-email" data-field name="email" type="email" required autocomplete="email" placeholder="you@company.com" aria-describedby="bk-email-err" />
+        <p class="field-err" id="bk-email-err" aria-live="polite"></p>
         <div class="bk-row">
-          <div><label for="bk-date">Preferred date</label><input id="bk-date" name="preferred_date" type="date" required /></div>
+          <div><label for="bk-date">Preferred date</label><input id="bk-date" data-field name="preferred_date" type="date" required /></div>
           <div>
             <label for="bk-time">Preferred time</label>
-            <select id="bk-time" name="preferred_time" required>
+            <select id="bk-time" data-field name="preferred_time" required>
               <option value="">Choose…</option>
               <option>Morning (9 am to 12 pm)</option>
               <option>Afternoon (12 pm to 4 pm)</option>
@@ -41,8 +44,13 @@ const live = Boolean(site.bookingUrl);
         <label for="bk-note">What would you like to talk about? <span class="opt">(optional)</span></label>
         <textarea id="bk-note" name="message" rows="3" placeholder="A line or two is plenty."></textarea>
         <button type="submit">Request this call →</button>
+        <p class="form-status" data-status role="status" tabindex="-1"></p>
         <p class="book-note">We confirm the exact time by email, within one working day.</p>
       </form>
     )}
   </div>
 </dialog>
+
+<script>
+  import '../scripts/enquiry-form';
+</script>

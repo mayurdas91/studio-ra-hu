@@ -1,21 +1,45 @@
 ---
-import { site, url } from '../data/site';
+import { site, url, services } from '../data/site';
 const next = new URL(url('/thanks/'), Astro.site).href;
 ---
 
-<form action={`https://formsubmit.co/${site.formEmail}`} method="POST" data-reveal>
-  <input type="hidden" name="_subject" value="New Studio Ra Hu enquiry" />
-  <input type="hidden" name="_next" value={next} />
-  <input type="hidden" name="_template" value="table" />
-  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+<form action={site.web3formsEndpoint} method="POST" data-reveal data-enquiry>
+  <input type="hidden" name="access_key" value={site.web3formsKey} />
+  <input type="hidden" name="subject" value={site.formSubject} />
+  <input type="hidden" name="from_name" value="Studio Ra Hu website" />
+  <input type="hidden" name="redirect" value={next} />
+  <!-- Honeypot: hidden from people, bots tend to tick it. -->
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
   <label for="cf-name">Full name</label>
-  <input id="cf-name" required name="name" placeholder="Your name" autocomplete="name" />
+  <input id="cf-name" data-field required name="name" placeholder="Your name" autocomplete="name" aria-describedby="cf-name-err" />
+  <p class="field-err" id="cf-name-err" aria-live="polite"></p>
+
   <label for="cf-email">Email address</label>
-  <input id="cf-email" required type="email" name="email" placeholder="you@company.com" autocomplete="email" />
-  <label for="cf-company">Company <span class="opt">(optional)</span></label>
-  <input id="cf-company" name="company" placeholder="Company name" autocomplete="organization" />
+  <input id="cf-email" data-field required type="email" name="email" placeholder="you@company.com" autocomplete="email" aria-describedby="cf-email-err" />
+  <p class="field-err" id="cf-email-err" aria-live="polite"></p>
+
+  <label for="cf-phone">Phone <span class="opt">(optional)</span></label>
+  <input id="cf-phone" data-field type="tel" name="phone" placeholder="+91 98765 43210" autocomplete="tel" aria-describedby="cf-phone-err" />
+  <p class="field-err" id="cf-phone-err" aria-live="polite"></p>
+
+  <label for="cf-service">What do you need help with?</label>
+  <select id="cf-service" data-field required name="service" aria-describedby="cf-service-err">
+    <option value="">Choose a service…</option>
+    {services.map((s) => <option value={s.title}>{s.title}</option>)}
+    <option value="Not sure yet">Not sure yet</option>
+  </select>
+  <p class="field-err" id="cf-service-err" aria-live="polite"></p>
+
   <label for="cf-message">How can we help?</label>
-  <textarea id="cf-message" required name="message" rows="5" placeholder="A few lines about your business and what you would like to change."></textarea>
+  <textarea id="cf-message" data-field required name="message" rows="5" placeholder="A few lines about your business and what you would like to change." aria-describedby="cf-message-err"></textarea>
+  <p class="field-err" id="cf-message-err" aria-live="polite"></p>
+
   <button type="submit" data-magnetic>Send message →</button>
+  <p class="form-status" data-status role="status" tabindex="-1"></p>
+  <noscript><p class="book-note">Your message will be sent when you press the button.</p></noscript>
 </form>
+
+<script>
+  import '../scripts/enquiry-form';
+</script>
