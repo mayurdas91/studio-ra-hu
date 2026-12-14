@@ -9,18 +9,18 @@ export const site = {
   // Forms are sent through Web3Forms (https://web3forms.com), because static hosts can't
   // run a server. Submissions are emailed to the address tied to this access key.
   // Web3Forms access keys are designed to be public, so it is fine to keep it here.
-  web3formsKey: 'ad6eb6ed-7d3a-4349-96ef-86be220bddf1',
+  web3formsKey: '40f71043-7310-4e4f-b706-bc6c32e5b1de',
   web3formsEndpoint: 'https://api.web3forms.com/submit',
-  formSubject: 'New enquiry from studiorahu.vercel.app',
+  formSubject: 'New enquiry from studiorahu.com',
 
   // Your Calendly event link (a 30 minute One-on-One event). Example:
   // 'https://calendly.com/your-name/30min'. It opens inside the "Book a 30 min call" popup.
   // While this is '' the popup shows a simple request form instead, which emails the
   // preferred times to Web3Forms (above).
-  bookingUrl: 'https://calendly.com/mayur-das91/new-meeting',
+  bookingUrl: 'https://calendly.com/studiorahu/new-meeting',
 
-  // Optional: shown on the contact page as a fallback. Leave '' to hide.
-  email: '',
+  // Public contact address, shown on the contact page. Leave '' to hide.
+  email: 'hello@studiorahu.com',
   linkedin: '',
 };
 

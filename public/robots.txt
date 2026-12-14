@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /thanks/
 
-Sitemap: https://studiorahu.vercel.app/sitemap.xml
+Sitemap: https://studiorahu.com/sitemap.xml
