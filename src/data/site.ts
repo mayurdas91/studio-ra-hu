@@ -17,7 +17,7 @@ export const site = {
   // 'https://calendly.com/your-name/30min'. It opens inside the "Book a 30 min call" popup.
   // While this is '' the popup shows a simple request form instead, which emails the
   // preferred times to Web3Forms (above).
-  bookingUrl: 'https://calendly.com/mayur-das91/new-meeting',
+  bookingUrl: 'https://calendly.com/studiorahu/new-meeting',
 
   // Public contact address, shown on the contact page. Leave '' to hide.
   email: 'hello@studiorahu.com',
