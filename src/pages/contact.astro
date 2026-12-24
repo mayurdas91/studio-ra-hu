@@ -10,7 +10,10 @@ import { site, url } from '../data/site';
       <p class="eyebrow">Contact</p>
       <h1>Let’s talk about <em>your goals.</em></h1>
       <p class="lede">Share a few lines about your business and what is not working as well as it should. We will reply with a few questions and a suggested first step.</p>
-      <div class="actions" style="margin-top:28px"><a class="button" href={url('/contact/')} data-book data-magnetic>Book a 30 min call →</a></div>
+      <div class="actions" style="margin-top:28px">
+        <a class="button" href={url('/contact/')} data-book data-magnetic>Book a 30 min call →</a>
+        {site.whatsappUrl && <a class="button-ghost" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">Message us on WhatsApp →</a>}
+      </div>
       <ul class="contact-points">
         <li>No brief or budget needed for a first conversation.</li>
         <li>You will hear from us with questions, not a standard proposal.</li>

@@ -21,6 +21,7 @@ export const site = {
 
   // Public contact address, shown on the contact page. Leave '' to hide.
   email: 'hello@studiorahu.com',
+  whatsappUrl: 'https://wa.me/919205515693',
   linkedin: '',
 };
 
