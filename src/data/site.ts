@@ -33,16 +33,12 @@ export function url(path = '/'): string {
 }
 
 // The hero headline: a fixed first line, then each of these typed out in turn.
-export const heroLead = 'You’re one click away from';
+export const heroLead = 'Websites and marketing that';
 export const heroPhrases = [
-  'boosting visibility',
-  'strengthening identity',
-  'multiplying growth',
-  'increasing sales',
-  'driving engagements',
-  'winning customers',
-  'building trust',
-  'inspiring loyalty',
+  'help you win customers',
+  'improve search visibility',
+  'generate enquiries',
+  'build customer trust',
 ];
 
 // Figures shown under the hero.
@@ -194,8 +190,8 @@ export const faqs = [
     a: 'We ask about your business, your customers and what is not working today. You do not need a brief or a budget figure. By the end we can usually suggest a sensible first step, and you decide whether to take it.',
   },
   {
-    q: 'Do we need to use all five services?',
-    a: 'No. Many clients start with one practice, such as branding or SEO, and add others as needs grow. Where it helps, we plan the services together so the work reinforces itself.',
+    q: 'Do we need to use all your services?',
+    a: 'No. Start with the service your business needs most, whether that is a website, SEO or an improvement to your enquiry journey. Our other capabilities are available when you need them.',
   },
   {
     q: 'How do you measure results?',
