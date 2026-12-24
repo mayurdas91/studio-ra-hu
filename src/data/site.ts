@@ -33,12 +33,16 @@ export function url(path = '/'): string {
 }
 
 // The hero headline: a fixed first line, then each of these typed out in turn.
-export const heroLead = 'Websites and marketing that';
+export const heroLead = 'You’re one click away from';
 export const heroPhrases = [
-  'help you win customers',
-  'improve search visibility',
-  'generate enquiries',
-  'build customer trust',
+  'boosting visibility',
+  'strengthening identity',
+  'multiplying growth',
+  'increasing sales',
+  'driving engagements',
+  'winning customers',
+  'building trust',
+  'inspiring loyalty',
 ];
 
 // Figures shown under the hero.

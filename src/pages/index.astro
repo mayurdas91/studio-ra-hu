@@ -57,16 +57,16 @@ const faqSchema = {
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-copy">
-      <p class="eyebrow" data-reveal>Website design · SEO · Conversion strategy</p>
+      <p class="eyebrow" data-reveal>Marketing · Branding · Video · Software · Customer success</p>
       <h1 class="hero-title">
-        <span class="sr-only">{heroLead} {heroPhrases[0]}.</span>
+        <span class="sr-only">{heroLead} {heroPhrases.join(', ')}.</span>
         <span class="ht-static" aria-hidden="true">{heroLead}</span>
         <span class="ht-dyn" aria-hidden="true">
           <span class="ht-sizer">{longest}</span>
           <span class="ht-live"><span data-typewriter data-phrases={JSON.stringify(heroPhrases)}>{heroPhrases[0]}</span><span class="ht-caret"></span></span>
         </span>
       </h1>
-      <p class="lede" data-reveal style="--i:2">Studio Ra Hu is a full-service marketing and branding studio. We help growing businesses attract the right audience through website design, SEO and strategic content, and give visitors a clear path to becoming customers.</p>
+      <p class="lede" data-reveal style="--i:2">Studio Ra Hu is a full-service marketing and branding studio. We help growing businesses become easier to find, easier to trust and easier to choose, with one team and one plan behind every project.</p>
       <div class="actions" data-reveal style="--i:3">
         <a class="button" href={url('/contact/')} data-book data-magnetic>Book a 30 min call →</a>
         <a class="button-ghost" href={url('/work/')}>View our work</a>
