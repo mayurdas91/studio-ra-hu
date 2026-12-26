@@ -1,0 +1,216 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseArt from '../../components/CaseArt.astro';
+import { site, url } from '../../data/site';
+
+const services = [
+  { title: 'Website conversion audit', detail: 'Review high-value pages, mobile experience, messaging, enquiry paths and available performance data. Identify the barriers most worth investigating before spending on a redesign or more traffic.', icon: 'research' },
+  { title: 'Landing page optimisation', detail: 'Improve the continuity between the promise that brought a visitor to your page and the offer they find on arrival. Address decision-making questions and give the page a clear next action.', icon: 'onpage' },
+  { title: 'Conversion copywriting', detail: 'Refine headlines, offer descriptions, proof points and calls to action using your customers’ questions, objections and product information. Avoid claims your business cannot substantiate.', icon: 'copy' },
+  { title: 'Forms & enquiry journey improvements', detail: 'Review form length and field requirements, mobile controls, error messages, booking links and confirmation steps. Test the agreed changes so more prospects can complete the task.', icon: 'technical' },
+  { title: 'Customer journey & sales funnel analysis', detail: 'Map the steps from discovery to enquiry, quote, purchase or booking. Review available data and customer feedback to identify where people drop out and what could be causing it.', icon: 'strategy' },
+  { title: 'Conversion measurement & testing', detail: 'Define meaningful conversion actions, check measurement and establish a baseline. Prioritise changes and use controlled A/B tests when traffic and resources allow credible conclusions.', icon: 'report' },
+];
+const challenges = [
+  { title: 'Visitors leave without taking action.', text: 'Traffic alone cannot tell you whether prospective buyers understood the offer or found a reason to enquire. Look at the pages they arrive on and the choices they make next.' },
+  { title: 'Enquiries are not becoming customers.', text: 'A high volume of unsuitable enquiries can waste time. Review the messages, forms and offers that attract prospects, as well as what happens between enquiry and sale.' },
+  { title: 'You cannot tell what is working.', text: 'Without reliable tracking, a redesign, marketing campaign or new headline can look promising without evidence that it helped. Start by agreeing what success means for your business.' },
+];
+const process = [
+  { title: 'Define', text: 'Agree the business objective, audience, conversion actions and measurement scope.' },
+  { title: 'Diagnose', text: 'Review available data, the website journey, offer and customer feedback.' },
+  { title: 'Prioritise', text: 'Rank opportunities by likely value, evidence and implementation effort.' },
+  { title: 'Improve', text: 'Implement the agreed changes or run a suitably designed test after approval.' },
+  { title: 'Measure', text: 'Compare results with the baseline, account for context and report what the evidence supports.' },
+];
+const faqs = [
+  { q: 'What is conversion rate optimisation (CRO)?', a: 'CRO is the process of improving the proportion of website visits or users that complete a useful business action, such as an enquiry, appointment or purchase. We define the action and denominator before measuring performance.' },
+  { q: 'Can you help if my website has very little traffic?', a: 'Yes. Low traffic makes some experiments unreliable, but you can still check enquiry delivery, review the customer journey, correct obvious usability issues and improve the clarity of an offer. We recommend SEO or other acquisition work if lack of relevant traffic is the main problem.' },
+  { q: 'Do you work with businesses of different sizes?', a: 'Yes. A small business may need one focused website audit and a few practical improvements. A larger organisation may require analysis across multiple products, customer journeys or locations. We agree the scope, access requirements and measurement before starting.' },
+  { q: 'Is CRO different from SEO?', a: 'SEO helps relevant customers discover you through organic search. CRO examines what happens after they arrive. Both can work together, but they solve different problems and need different success measures.' },
+  { q: 'Will my conversion rate increase after the audit?', a: 'An audit identifies opportunities and gives you a prioritised plan. Actual improvement depends on the changes implemented, traffic quality, the offer and other factors. We do not promise a particular increase or revenue outcome.' },
+  { q: 'How do you decide whether to run A/B tests?', a: 'We consider baseline conversion rates, visitor numbers, feasible sample sizes and business risk. When a controlled test is not practical, we recommend targeted improvements and report directional evidence with its limitations.' },
+  { q: 'How much do CRO services cost?', a: 'The scope depends on website complexity, available data, number of pages and whether implementation or testing is included. We agree a proposal with defined deliverables before work begins.' },
+];
+const faqSchema = {'@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))};
+---
+<Base fullTitle="Conversion Rate Optimisation Services (CRO) | Studio Ra Hu"
+  description="Conversion rate optimisation services to help businesses improve website enquiries and sales. Conversion audits, landing page improvements, customer journeys and measurement."
+  schema={[faqSchema]}>
+  <section class="page-hero on-navy cro-hero">
+    <span class="drift" data-parallax aria-hidden="true" style="top:15%">Convert</span>
+    <div class="cro-hero-copy">
+      <a class="cro-crumb" href={url('/services/#digital-marketing')}>← Digital marketing services</a>
+      <p class="eyebrow" data-reveal>Conversion audit · Customer journey · Measurement</p>
+      <h1 data-reveal>Conversion Rate Optimisation Services <em>for More Leads and Sales</em></h1>
+      <p class="lede" data-reveal style="--i:1">Getting people to your website is only half the job. We help businesses of all sizes understand why potential customers leave, improve the pages and enquiry journeys that matter, and measure whether the changes make a difference.</p>
+      <div class="actions" data-reveal style="--i:2">
+        <a class="button" href={url('/contact/')} data-book data-magnetic>Book a 30-minute consultation →</a>
+        <a class="button-ghost" href="#cro-services">Explore CRO services</a>
+      </div>
+    </div>
+    <div class="cro-hero-art" data-reveal style="--i:1">
+      <svg viewBox="0 0 480 380" role="img" aria-label="Illustration of a conversion journey from website visit to enquiry">
+        <defs>
+          <linearGradient id="cro-panel"><stop stop-color="#29415e"/><stop offset="1" stop-color="#16263d"/></linearGradient>
+          <radialGradient id="cro-glow"><stop stop-color="#ff5a24" stop-opacity=".24"/><stop offset="1" stop-color="#ff5a24" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="240" cy="179" r="185" fill="url(#cro-glow)"/>
+        <circle cx="414" cy="65" r="22" fill="none" stroke="#ff5a24" stroke-width="4" opacity=".72"/>
+        <g fill="#b7c0d0" opacity=".24">{Array.from({length:30},(_,i)=><circle cx={25+(i%6)*10} cy={28+Math.floor(i/6)*10} r="1.6"/>)}</g>
+        <rect x="47" y="75" width="386" height="238" rx="19" fill="url(#cro-panel)" stroke="#57708c" stroke-width="2"/>
+        <path d="M47 109h386" stroke="#57708c" stroke-width="2"/>
+        <circle cx="66" cy="92" r="3.5" fill="#ff5a24"/><circle cx="79" cy="92" r="3.5" fill="#ffb02e"/><circle cx="92" cy="92" r="3.5" fill="#b7c0d0"/>
+        <g fill="#f7f5f0">
+          {Array.from({length:12},(_,i)=><g opacity={i<8?1:.45}><circle cx={83+(i%4)*22} cy={140+Math.floor(i/4)*29} r="5"/><path d={`M${77+(i%4)*22} ${151+Math.floor(i/4)*29}h12`} stroke="#f7f5f0" stroke-width="3" stroke-linecap="round"/></g>)}
+        </g>
+        <path d="M177 131h95l-31 61v37l-33 15v-52z" fill="#0e1a2b" stroke="#ff5a24" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M158 171h18M271 171h25m-9-9 9 9-9 9" stroke="#ffb02e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="303" y="133" width="105" height="90" rx="11" fill="#f7f5f0"/>
+        <path d="M318 149h68M318 161h53" stroke="#0e1a2b" stroke-width="5" stroke-linecap="round"/>
+        <rect x="318" y="176" width="75" height="15" rx="3" fill="#ece7dc"/>
+        <rect x="318" y="199" width="54" height="13" rx="6.5" fill="#ff5a24"/>
+        <path d="m382 205 5 5 11-13" fill="none" stroke="#0e1a2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M73 266h334" stroke="#57708c" stroke-width="2" stroke-linecap="round"/>
+        <path d="M82 266h111" stroke="#ff5a24" stroke-width="5" stroke-linecap="round"/>
+        <g transform="translate(299 257) rotate(-8)">
+          <rect width="122" height="80" rx="12" fill="#0e1a2b" stroke="#ff5a24" stroke-width="2"/>
+          <path d="M17 60h90" stroke="#57708c" stroke-width="2"/>
+          <path d="M26 53V35M44 53V28M62 53V21M80 53V14" stroke="#ff5a24" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="100" cy="20" r="5" fill="#ffb02e"/>
+        </g>
+        <circle cx="39" cy="337" r="5" fill="#ff5a24"/><circle cx="441" cy="333" r="7" fill="#ffb02e"/>
+      </svg>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title" data-reveal><div><p class="eyebrow">The problem</p><h2>Why is your website not generating enough leads or sales?</h2><p>Before investing in more advertising, find out what happens when people reach your website. The solution may be a clearer offer, a simpler enquiry process or a better way of measuring the results.</p></div></div>
+      <div class="cro-challenges">
+        {challenges.map((c,i)=><article data-reveal style={`--i:${i}`}><span class="index-num">{String(i+1).padStart(2,'0')}</span><h3>{c.title}</h3><p>{c.text}</p></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="section on-sand" id="cro-services">
+    <div class="wrap">
+      <div class="section-title" data-reveal><div><p class="eyebrow">Our CRO services</p><h2>Find out what is holding your website back.</h2><p>A conversion rate optimisation project can begin with a single page or cover multiple products, services and locations. We agree the appropriate scope with your business.</p></div></div>
+      <div class="cro-services-grid">
+        {services.map((s,i)=><article class="svc" data-reveal style={`--i:${i%3}`}>
+          <svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+            {s.icon==='technical'&&<><path d="M7 9h34v30H7zM7 17h34M13 24h21M13 30h13"/></>}
+            {s.icon==='research'&&<><circle cx="20" cy="20" r="12"/><path d="m29 29 12 12M15 20h10M20 15v10"/></>}
+            {s.icon==='onpage'&&<><rect x="9" y="7" width="30" height="34" rx="3"/><path d="M16 16h16M16 23h16M16 30h10"/></>}
+            {s.icon==='strategy'&&<><rect x="6" y="12" width="36" height="25" rx="3"/><path d="m6 14 18 13 18-13"/></>}
+            {s.icon==='copy'&&<><path d="m10 38 3-12L33 6l9 9-20 20zM29 10l9 9M8 42h33"/></>}
+            {s.icon==='report'&&<><path d="M7 20h11L39 9v30L18 29H7zM13 29l5 11h8l-5-10"/></>}
+          </svg>
+          <span class="num">{String(i+1).padStart(2,'0')}</span><h3>{s.title}</h3><p>{s.detail}</p>
+        </article>)}
+      </div>
+
+      <div class="actions" data-reveal><a class="text-link" href={url('/services/seo-content-marketing/')}>Need more relevant traffic? Explore SEO &amp; content marketing →</a></div>
+    </div>
+  </section>
+  <section class="section on-navy">
+    <div class="wrap">
+      <div class="section-title" data-reveal><div><p class="eyebrow">A simple example · Illustrative figures</p><h2>Make more of the visits you already receive.</h2><p>Imagine a service business receives 1,000 relevant website visits in a month. The following hypothetical example shows how conversion rate is calculated, not what you should expect to achieve.</p></div></div>
+      <div class="cro-example">
+        <article data-reveal><p class="eyebrow">Baseline</p><blockquote>20 enquiries · 2% conversion rate</blockquote><p>20 completed enquiries divided by 1,000 visits. Review which pages attracted prospects and where the enquiry process may be difficult.</p></article>
+        <article data-reveal style="--i:1"><p class="eyebrow">Illustrative improvement</p><blockquote>30 enquiries · 3% conversion rate</blockquote><p>With the same 1,000 visits, that would mean 10 additional enquiries. Their quality and eventual sales still matter, and real results must be measured.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section on-sand">
+    <div class="wrap">
+      <div class="section-title" data-reveal><div><p class="eyebrow">Start with a conversion audit</p><h2>Know which changes are worth making first.</h2><p>Whether you run a local business, a growing online store or a larger organisation, start with the evidence you have. A scoped audit gives you a practical plan rather than a list of disconnected suggestions.</p></div></div>
+      <div class="cro-challenges">
+        <article data-reveal><span class="index-num">01</span><h3>Review of the customer journey</h3><p>Key landing pages, navigation, offer clarity, forms and booking or checkout paths within the agreed scope.</p></article>
+        <article data-reveal style="--i:1"><span class="index-num">02</span><h3>Measurement and baseline</h3><p>Identify available analytics, meaningful conversion actions and gaps in tracking. If there is insufficient data, explain what can be learned without it.</p></article>
+        <article data-reveal style="--i:2"><span class="index-num">03</span><h3>Prioritised recommendations</h3><p>Specific improvements with reasons, dependencies and a suggested order. We can scope implementation or testing separately.</p></article>
+      </div>
+      <div class="actions" data-reveal><a class="button" href={url('/contact/')} data-book data-magnetic>Discuss a conversion audit →</a></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap cro-case">
+      <div data-reveal><CaseArt variant={3}/></div>
+      <div data-reveal style="--i:1">
+        <p class="eyebrow">A practical example · Studio Ra Hu</p><h2>Make the enquiry route easier to use.</h2>
+        <p>On our own website, we added a business WhatsApp contact option alongside the existing enquiry form and booking route. We also verified that a test enquiry reached the intended inbox.</p>
+        <p>The point is simple: before trying to increase leads, make sure the existing enquiry routes work. That check does not establish a conversion uplift, but it helps avoid losing a potential customer to a broken contact path.</p>
+        <a class="text-link" href={url('/contact/')}>See the contact experience →</a>
+      </div>
+    </div>
+  </section>
+  <section class="section on-sand">
+    <div class="wrap">
+      <div class="section-title" data-reveal><div><p class="eyebrow">Related expertise</p><h2>When the problem needs more than an audit.</h2><p>Conversion improvements may call for new messaging, design or better-qualified traffic. We can scope those services as part of a coordinated plan for your business.</p></div></div>
+      <div class="cro-challenges">
+        <article data-reveal><h3>SEO &amp; content marketing</h3><p>Help customers find the pages that answer their needs.</p><a class="text-link" href={url('/services/seo-content-marketing/')}>Explore SEO →</a></article>
+        <article data-reveal style="--i:1"><h3>Professional copywriting</h3><p>Explain the offer clearly and address the questions customers have before buying.</p><a class="text-link" href={url('/services/copywriting/')}>Explore copywriting →</a></article>
+        <article data-reveal style="--i:2"><h3>Web design &amp; development</h3><p>Improve the experience and build the functionality the customer journey needs.</p><a class="text-link" href={url('/services/website-design-development/')}>Explore web design →</a></article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title" data-reveal><div><p class="eyebrow">How we work</p><h2>From identifying the problem to measuring progress.</h2><p>We agree what the business wants to achieve, what can realistically be measured and which changes to make first.</p></div></div>
+      <div class="steps" data-draw>
+        <span class="steps-line" aria-hidden="true"></span>
+        {process.map((p,i)=><div data-reveal style={`--i:${i}`}><span>{String(i+1).padStart(2,'0')}</span><h3>{p.title}</h3><p>{p.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="section on-sand">
+    <div class="wrap">
+      <div class="section-title" data-reveal><div><p class="eyebrow">Questions</p><h2>Frequently asked questions.</h2></div></div>
+      <div class="faq" data-reveal>{faqs.map((f)=><details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+  <section class="cta on-navy">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Get started</p>
+      <h2 data-reveal>Let's find out why visitors <em>aren’t becoming customers.</em></h2>
+      <p class="lede" data-reveal style="--i:1">Bring your website, your biggest enquiry or sales challenge and any available performance data. We’ll discuss a sensible starting point in a 30-minute consultation.</p>
+      <div class="actions" data-reveal style="--i:2"><a class="button" href={url('/contact/')} data-book data-magnetic>Book a 30-minute consultation →</a><a class="button-ghost" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">Message us on WhatsApp →</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .cro-hero { display: grid; grid-template-columns: minmax(0,1.32fr) minmax(0,.68fr); align-items: center; gap: clamp(24px,4vw,72px); }
+  .cro-hero > .drift { position: absolute; z-index: 0; }
+  .cro-hero h1 { font-size: clamp(36px,4.35vw,65px); max-width: 23ch; }
+  .cro-crumb { display: block; color: var(--on-navy-muted); font: 800 11px/1.5 var(--font); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 28px; text-decoration: none; }
+  .cro-crumb:hover { color: var(--accent); }
+  .cro-hero-art { max-width: 520px; justify-self: center; width: 100%; }
+  .cro-hero-art svg { width: 100%; height: auto; }
+  .cro-challenges,.cro-output-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,3vw,40px); }
+  .cro-challenges article,.cro-output-grid article { border-top: 3px solid var(--accent); padding: 22px 0 0; }
+  .index-num { color: var(--accent-ink); font: 800 13px/1 var(--font); letter-spacing: .14em; }
+  .cro-challenges h3,.cro-output-grid h3 { margin: 14px 0 12px; }
+  .cro-challenges p,.cro-output-grid p,.cro-case p:not(.eyebrow) { color: var(--muted); margin-bottom: 0; }
+  .cro-services-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+  .cro-services-grid .svc { grid-column: auto; }
+  #cro-services { scroll-margin-top: 72px; }
+  .cro-case { display: grid; grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr); gap: clamp(32px,5vw,72px); align-items: center; }
+  .cro-case h2 { font-size: clamp(32px,3.8vw,55px); margin: 14px 0 22px; }
+  .cro-case p:not(.eyebrow) { margin: 0 0 20px; }
+  .cro-case .text-link { display: inline-block; margin-top: 6px; }
+  .cro-example { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+  .cro-example article { padding:clamp(24px,3.2vw,44px); border:1px solid var(--line-navy); border-radius:18px; background:#16263d; }
+  .cro-example article:last-child { border-color:var(--accent); }
+  .cro-example blockquote { font-size:clamp(23px,2.4vw,35px); font-weight:800; letter-spacing:-.035em; line-height:1.2; margin:18px 0; color:var(--white); }
+  .cro-example p:not(.eyebrow) { color:var(--on-navy-muted); margin-bottom:0; }
+  .cro-challenges .text-link { display:inline-block; margin-top:16px; }
+  @media(max-width:960px) {
+    .cro-hero { grid-template-columns: 1fr; }
+    .cro-hero-art { max-width: 400px; }
+    .cro-services-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .cro-case { grid-template-columns: 1fr; }
+  }
+  @media(max-width:620px) {
+    .cro-challenges,.cro-output-grid,.cro-services-grid,.cro-example { grid-template-columns: minmax(0,1fr); }
+    .cro-hero-art { max-width: 340px; }
+    .cro-hero h1 { max-width: none; }
+  }
+</style>
