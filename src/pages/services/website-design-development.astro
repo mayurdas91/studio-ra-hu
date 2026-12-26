@@ -1,0 +1,199 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseArt from '../../components/CaseArt.astro';
+import { site, url } from '../../data/site';
+
+const services = [
+  { title: 'Business website development', detail: 'Plan and build an online home for your business, with service pages, relevant work, contact options and a mobile-friendly layout that helps prospective customers understand what you do.', icon: 'technical' },
+  { title: 'Website redesign', detail: 'Review your current website before replacing it. Retain useful content and URLs wherever possible, fix usability problems and rebuild the parts that no longer serve your business.', icon: 'research' },
+  { title: 'Sales landing pages', detail: 'Build a focused page for a particular offer, campaign or audience. Give visitors enough information to make a decision, with a clear enquiry, purchase or booking route.', icon: 'onpage' },
+  { title: 'E-commerce development', detail: 'Plan product categories, catalogue navigation, product pages and the buying journey around your catalogue and operational requirements. We agree platform and payment integrations before development.', icon: 'strategy' },
+  { title: 'Responsive web design & UX', detail: 'Design layouts for phones, tablets and desktops. Pay attention to readable text, navigation, clear interactions, accessible controls and how visitors find the information they need.', icon: 'copy' },
+  { title: 'Website maintenance & support', detail: 'Scope ongoing content updates, broken-link checks, technical fixes and improvements after launch. Agree responsibilities and any recurring costs up front.', icon: 'report' },
+];
+const challenges = [
+  { title: 'Customers cannot find the right information.', text: 'An attractive homepage can only do so much. Buyers need service or product details, evidence of your experience and a clear way to contact you.' },
+  { title: 'The site is difficult to use on a phone.', text: 'Tiny text, slow-loading images and cramped buttons turn routine tasks into effort. Responsive design means adapting the experience, not just shrinking the desktop page.' },
+  { title: 'Your website is disconnected from sales.', text: 'If enquiries disappear into an unchecked inbox or you cannot tell how a prospect found you, a new colour scheme alone will not solve the problem.' },
+];
+const process = [
+  { title: 'Discover', text: 'Understand your business, buyers, content, current website and required functionality.' },
+  { title: 'Plan', text: 'Agree scope, information architecture, design direction, platform and delivery milestones.' },
+  { title: 'Build', text: 'Develop the approved layout, content and functionality in a controlled preview environment.' },
+  { title: 'Test', text: 'Check responsive behaviour, accessibility basics, forms, links, performance and search settings.' },
+  { title: 'Launch', text: 'Publish after approval, verify live key journeys and agree a handover or ongoing support plan.' },
+];
+const faqs = [
+  { q: 'What is the difference between web design and web development?', a: 'Web design determines how the website looks and how customers use it. Development turns that design into a working site, including navigation, forms, integrations and other agreed functionality. Both are part of our website projects.' },
+  { q: 'Will my website be SEO-friendly?', a: 'We plan page structure, headings, metadata, internal links, canonical URLs and crawlability during development. We also check page experience and preserve valuable URLs during redesigns. SEO-friendly foundations help, but cannot guarantee search rankings.' },
+  { q: 'Can you redesign my existing website without losing content?', a: 'Yes. We review your existing pages, identify what needs to be retained or updated, back up the current version and agree any redirects before launch.' },
+  { q: 'How do you choose a website platform?', a: 'We look at how often you need to update content, the features you require, budget, hosting and maintenance needs. A static site can be useful for a simple service business; a content management or commerce platform may suit a larger catalogue or regular updates.' },
+  { q: 'Do you provide the content and copy as well?', a: 'Yes. Research-led website copy, product descriptions and landing page copy can be included in the proposal. We agree who supplies images, product information and other assets before work begins.' },
+  { q: 'How much does a website cost, and how long will it take?', a: 'Both depend on the number and complexity of pages, design, content requirements, custom features and integrations. After discussing your requirements, we provide a project scope, estimate and delivery plan for approval.' },
+];
+const faqSchema = {'@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))};
+---
+<Base fullTitle="Web Design & Development Services | Studio Ra Hu"
+  description="Web design and website development for businesses. Responsive websites, redesigns, sales landing pages, e-commerce and SEO-friendly foundations with Studio Ra Hu."
+  schema={[faqSchema]}>
+  <section class="page-hero on-navy web-hero">
+    <span class="drift" data-parallax aria-hidden="true" style="top:15%">Build</span>
+    <div class="web-hero-copy">
+      <a class="web-crumb" href={url('/services/#software')}>← Software development services</a>
+      <p class="eyebrow" data-reveal>Responsive design · Web development · SEO</p>
+      <h1 data-reveal>Web Design &amp; <em>Development Services</em></h1>
+      <p class="lede" data-reveal style="--i:1">We design and develop websites that help businesses explain their offer, earn customers’ trust and make enquiries easier. From a new business website to a redesign or sales landing page, we plan the content, design and technical foundations around how your customers make decisions.</p>
+      <div class="actions" data-reveal style="--i:2">
+        <a class="button" href={url('/contact/')} data-book data-magnetic>Book a 30-minute consultation →</a>
+        <a class="button-ghost" href="#web-services">Explore our web development services</a>
+      </div>
+    </div>
+    <div class="web-hero-art" data-reveal style="--i:1">
+      <svg viewBox="0 0 480 380" role="img" aria-label="Responsive website illustration showing desktop and mobile layouts">
+        <defs>
+          <linearGradient id="web-panel"><stop stop-color="#29415e"/><stop offset="1" stop-color="#16263d"/></linearGradient>
+          <radialGradient id="web-glow"><stop stop-color="#ff5a24" stop-opacity=".25"/><stop offset="1" stop-color="#ff5a24" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="235" cy="180" r="187" fill="url(#web-glow)"/>
+        <circle cx="411" cy="54" r="23" fill="none" stroke="#ff5a24" stroke-width="4" opacity=".72"/>
+        <g fill="#b7c0d0" opacity=".24">{Array.from({length:30},(_,i)=><circle cx={23+(i%6)*10} cy={30+Math.floor(i/6)*10} r="1.6"/>)}</g>
+        <rect x="39" y="64" width="346" height="239" rx="17" fill="url(#web-panel)" stroke="#57708c" stroke-width="2.2"/>
+        <rect x="50" y="76" width="324" height="205" rx="9" fill="#f7f5f0"/>
+        <path d="M50 103h324" stroke="#b7c0d0" stroke-width="1.5"/>
+        <circle cx="66" cy="90" r="3.5" fill="#ff5a24"/><circle cx="78" cy="90" r="3.5" fill="#ffb02e"/><circle cx="90" cy="90" r="3.5" fill="#738094"/>
+        <rect x="65" y="116" width="294" height="97" rx="6" fill="#0e1a2b"/>
+        <path d="M82 140h103M82 154h84" stroke="#f7f5f0" stroke-width="6" stroke-linecap="round"/>
+        <path d="M82 180h114M82 190h97" stroke="#b7c0d0" stroke-width="3" stroke-linecap="round"/>
+        <rect x="238" y="130" width="99" height="68" rx="7" fill="#22385a"/>
+        <path d="m249 185 22-24 17 15 20-29 19 38z" fill="#ff5a24"/>
+        <circle cx="307" cy="146" r="7" fill="#ffb02e"/>
+        <g>{[65,165,265].map(x=><g><rect x={x} y="224" width="94" height="45" rx="5" fill="#ece7dc"/><path d={`M${x+10} 237h51M${x+10} 248h70M${x+10} 256h45`} stroke="#738094" stroke-width="3" stroke-linecap="round"/></g>)}</g>
+        <path d="M178 303h66l8 30h-82z" fill="#57708c"/><rect x="142" y="332" width="140" height="9" rx="4.5" fill="#b7c0d0"/>
+        <g transform="rotate(7 361 258)">
+          <rect x="308" y="166" width="115" height="188" rx="14" fill="#0e1a2b" stroke="#ff5a24" stroke-width="2.5"/>
+          <rect x="317" y="180" width="97" height="155" rx="6" fill="#f7f5f0"/>
+          <rect x="326" y="190" width="79" height="60" rx="4" fill="#22385a"/>
+          <path d="M335 202h48M335 213h37" stroke="#f7f5f0" stroke-width="4" stroke-linecap="round"/>
+          <rect x="335" y="224" width="45" height="10" rx="5" fill="#ff5a24"/>
+          <rect x="326" y="259" width="79" height="26" rx="4" fill="#ece7dc"/>
+          <path d="M335 269h51M335 277h35" stroke="#738094" stroke-width="3" stroke-linecap="round"/>
+          <rect x="326" y="294" width="79" height="25" rx="4" fill="#ece7dc"/>
+          <path d="M335 304h56M335 312h40" stroke="#738094" stroke-width="3" stroke-linecap="round"/>
+          <rect x="349" y="342" width="32" height="4" rx="2" fill="#b7c0d0"/>
+        </g>
+        <circle cx="39" cy="339" r="5" fill="#ff5a24"/><circle cx="442" cy="125" r="6" fill="#ffb02e"/>
+      </svg>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title" data-reveal><div><p class="eyebrow">The problem</p><h2>When your website gets in the way of business.</h2><p>A website should reduce the distance between someone discovering your business and taking the next sensible step. Start with the problems that actually affect that journey.</p></div></div>
+      <div class="web-challenges">
+        {challenges.map((c,i)=><article data-reveal style={`--i:${i}`}><span class="index-num">{String(i+1).padStart(2,'0')}</span><h3>{c.title}</h3><p>{c.text}</p></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="section on-sand" id="web-services">
+    <div class="wrap">
+      <div class="section-title" data-reveal><div><p class="eyebrow">Our web design &amp; development services</p><h2>What kind of website do you need?</h2><p>When choosing a web design company, look beyond the homepage mock-up. We help define the scope before committing to a design, platform or feature set.</p></div></div>
+      <div class="web-services-grid">
+        {services.map((s,i)=><article class="svc" data-reveal style={`--i:${i%3}`}>
+          <svg class="svc-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+            {s.icon==='technical'&&<><path d="M7 9h34v30H7zM7 17h34M13 24h21M13 30h13"/></>}
+            {s.icon==='research'&&<><path d="M9 25a15 15 0 0 1 26-12l5 5M40 7v11H29M39 23A15 15 0 0 1 13 35l-5-5M8 41V30h11"/></>}
+            {s.icon==='onpage'&&<><rect x="9" y="7" width="30" height="34" rx="3"/><path d="M16 16h16M16 23h16M16 30h10"/></>}
+            {s.icon==='strategy'&&<><path d="M6 10h6l5 23h21l5-16H14"/><circle cx="20" cy="39" r="2"/><circle cx="35" cy="39" r="2"/></>}
+            {s.icon==='copy'&&<><rect x="5" y="7" width="29" height="24" rx="3"/><path d="M12 36h14M19 31v5"/><rect x="28" y="20" width="15" height="22" rx="3"/></>}
+            {s.icon==='report'&&<><path d="M11 7v34M24 7v34M37 7v34M6 16h10M19 29h10M32 21h10"/></>}
+          </svg>
+          <span class="num">{String(i+1).padStart(2,'0')}</span><h3>{s.title}</h3><p>{s.detail}</p>
+        </article>)}
+      </div>
+
+      <div class="actions" data-reveal><a class="text-link" href={url('/services/seo-content-marketing/')}>Explore SEO &amp; content marketing →</a></div>
+    </div>
+  </section>
+  <section class="section on-navy">
+    <div class="wrap">
+      <div class="section-title" data-reveal><div><p class="eyebrow">Built for the way your customers buy</p><h2>What should a business website do well?</h2><p>Design decisions need to serve real tasks. We agree which of these foundations your project needs, and how they will be tested before launch.</p></div></div>
+      <div class="pillars">
+        <div data-reveal><h3>Find the right page</h3><p>Logical navigation, descriptive URLs and useful internal links help visitors discover services, products and related information.</p></div>
+        <div data-reveal style="--i:1"><h3>Understand the offer</h3><p>Clear headings, relevant visuals and readable, research-led copy make it easier to compare options and evaluate your business.</p></div>
+        <div data-reveal style="--i:2"><h3>Use it on any screen</h3><p>Responsive layouts, optimised images and sensible interaction design reduce friction on the devices your customers use.</p></div>
+        <div data-reveal style="--i:3"><h3>Take the next step</h3><p>Practical contact, booking or shopping flows, tested for the agreed use cases, with enquiry tracking where available.</p></div>
+      </div>
+      <div class="actions" data-reveal><a class="button-ghost" href={url('/services/copywriting/')}>Explore professional website copywriting →</a></div>
+    </div>
+  </section>
+  <section class="section on-sand">
+    <div class="wrap web-case">
+      <div data-reveal><CaseArt variant={1}/></div>
+      <div data-reveal style="--i:1">
+        <p class="eyebrow">Relevant work · Web design &amp; information architecture</p><h2>See the approach in practice.</h2>
+        <p>Studio Ra Hu’s own website demonstrates how we bring brand design, responsive layouts, motion, service pages and enquiry paths together. Explore it to see how those decisions work in a live site.</p>
+        <div class="experience">
+          <article><h3>Studio Ra Hu · Our website</h3><p>A responsive agency website with custom visual elements, an animated homepage, a structured service catalogue and dedicated landing pages linked to the consultation and contact flows.</p><a class="text-link" href={url('/')}>Explore our homepage →</a></article>
+          <article><h3>The Custom Craft · Specialist e-commerce content</h3><p>In earlier professional work, founder Mayur Das researched buyer questions and shaped the site's information structure and content for a 3D printing business. His remit was site structure and content, helping visitors find useful product information and understand the technology.</p><a class="text-link" href={url('/work/the-custom-craft/')}>Read the case study →</a></article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title" data-reveal><div><p class="eyebrow">How we work</p><h2>How your website goes from brief to launch.</h2><p>You review the scope and design direction before development and approve the finished website before it goes live.</p></div></div>
+      <div class="steps" data-draw>
+        <span class="steps-line" aria-hidden="true"></span>
+        {process.map((p,i)=><div data-reveal style={`--i:${i}`}><span>{String(i+1).padStart(2,'0')}</span><h3>{p.title}</h3><p>{p.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="section on-sand">
+    <div class="wrap">
+      <div class="section-title" data-reveal><div><p class="eyebrow">Questions</p><h2>Frequently asked questions.</h2></div></div>
+      <div class="faq" data-reveal>{faqs.map((f)=><details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+  <section class="cta on-navy">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Get started</p>
+      <h2 data-reveal>Let's build a website <em>that works for your business.</em></h2>
+      <p class="lede" data-reveal style="--i:1">Tell us what you sell, who you want to reach and what your website needs to do. We’ll discuss the right scope, platform and next steps in a 30-minute consultation.</p>
+      <div class="actions" data-reveal style="--i:2"><a class="button" href={url('/contact/')} data-book data-magnetic>Book a 30-minute consultation →</a><a class="button-ghost" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">Message us on WhatsApp →</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .web-hero { display: grid; grid-template-columns: minmax(0,1.32fr) minmax(0,.68fr); align-items: center; gap: clamp(24px,4vw,72px); }
+  .web-hero > .drift { position: absolute; z-index: 0; }
+  .web-hero h1 { font-size: clamp(37px,4.8vw,72px); max-width: 21ch; }
+  .web-crumb { display: block; color: var(--on-navy-muted); font: 800 11px/1.5 var(--font); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 28px; text-decoration: none; }
+  .web-crumb:hover { color: var(--accent); }
+  .web-hero-art { max-width: 520px; justify-self: center; width: 100%; }
+  .web-hero-art svg { width: 100%; height: auto; }
+  .web-challenges { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,3vw,40px); }
+  .web-challenges article { border-top: 3px solid var(--accent); padding: 22px 0 0; }
+  .index-num { color: var(--accent-ink); font: 800 13px/1 var(--font); letter-spacing: .14em; }
+  .web-challenges h3 { margin: 14px 0 12px; }
+  .web-challenges p,.web-case p:not(.eyebrow) { color: var(--muted); margin-bottom: 0; }
+  .web-services-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+  .web-services-grid .svc { grid-column: auto; }
+  #web-services { scroll-margin-top: 72px; }
+  .web-case { display: grid; grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr); gap: clamp(32px,5vw,72px); align-items: center; }
+  .web-case h2 { font-size: clamp(32px,3.8vw,55px); margin: 14px 0 22px; }
+  .web-case p:not(.eyebrow) { margin: 0 0 20px; }
+  .web-case .text-link { display: inline-block; margin-top: 6px; }
+  .web-case .experience { display:grid; gap:16px; }
+  .experience article { border-top:1px solid var(--line); padding-top:16px; }
+  .experience h3 { margin:0 0 8px; }
+  @media(max-width:960px) {
+    .web-hero { grid-template-columns: 1fr; }
+    .web-hero-art { max-width: 400px; }
+    .web-services-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .web-case { grid-template-columns: 1fr; }
+  }
+  @media(max-width:620px) {
+    .web-challenges,.web-services-grid { grid-template-columns: minmax(0,1fr); }
+    .web-hero-art { max-width: 340px; }
+    .web-hero h1 { max-width: none; }
+  }
+</style>
