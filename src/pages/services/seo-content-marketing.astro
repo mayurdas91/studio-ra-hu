@@ -187,6 +187,7 @@ const faqSchema = {'@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question'
 
 <style>
   .seo-hero { display: grid; grid-template-columns: minmax(0,1.32fr) minmax(0,.68fr); align-items: center; gap: clamp(24px,4vw,72px); }
+  .seo-hero > .drift { position: absolute; z-index: 0; }
   .seo-hero h1 { font-size: clamp(37px,4.8vw,72px); max-width: 21ch; }
   .seo-crumb { display: block; color: var(--on-navy-muted); font: 800 11px/1.5 var(--font); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 28px; text-decoration: none; }
   .seo-crumb:hover { color: var(--accent); }
