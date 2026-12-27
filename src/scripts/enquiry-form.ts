@@ -2,12 +2,21 @@
 // and Web3Forms redirects to /thanks/. With JS we validate, submit with fetch and
 // show the result inline. Opt in with the data-enquiry attribute.
 
-const forms = document.querySelectorAll<HTMLFormElement>('form[data-enquiry]');
+// Astro's client router replaces page elements without re-running this module.
+// Bind each new form node once, including after client-side navigation.
+const initialized = new WeakSet<HTMLFormElement>();
 
-forms.forEach((form) => {
-  form.noValidate = true; // we show our own messages
-  const status = form.querySelector<HTMLElement>('[data-status]')!;
-  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+function initializeEnquiryForms() {
+  document.querySelectorAll<HTMLFormElement>('form[data-enquiry]').forEach(initializeForm);
+}
+
+function initializeForm(form: HTMLFormElement) {
+  if (initialized.has(form)) return;
+  const status = form.querySelector<HTMLElement>('[data-status]');
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  if (!status || !button) return; // keep native validation and submission as fallback
+  initialized.add(form);
+  let submitting = false;
   const label = button.textContent || 'Send';
 
   const fields = () =>
@@ -43,6 +52,7 @@ forms.forEach((form) => {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (submitting) return;
     status.dataset.state = '';
     status.textContent = '';
     const bad = fields().filter((el) => !validate(el));
@@ -57,6 +67,7 @@ forms.forEach((form) => {
       return;
     }
 
+    submitting = true;
     button.disabled = true;
     form.setAttribute('aria-busy', 'true');
     button.textContent = 'Sending…';
@@ -69,16 +80,21 @@ forms.forEach((form) => {
         body: data,
       });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok || json.success === false) throw new Error(json.message || 'Request failed');
+      if (!res.ok || json?.success !== true) throw new Error('Request failed');
       form.reset();
       fields().forEach((el) => setError(el, ''));
       show('ok', 'Thank you. Your message is on its way and we will reply soon.');
     } catch {
       show('error', 'Sorry, that did not send. Please check your connection and try again.');
     } finally {
+      submitting = false;
       button.disabled = false;
       form.removeAttribute('aria-busy');
       button.textContent = label;
     }
   });
-});
+  form.noValidate = true; // we show our own messages once the handler is ready
+}
+
+initializeEnquiryForms();
+document.addEventListener('astro:page-load', initializeEnquiryForms);
